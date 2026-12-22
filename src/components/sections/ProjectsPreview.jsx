@@ -39,7 +39,7 @@ function Flagship() {
         <img
           src={dash.src}
           srcSet={dash.srcSet}
-          sizes="(min-width: 1352px) 1240px, 92vw"
+          sizes="(min-width: 1772px) 70vw, (min-width: 1352px) 1240px, 92vw"
           width={dash.width}
           height={dash.height}
           alt={dash.alt}
