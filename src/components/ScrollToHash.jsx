@@ -30,6 +30,9 @@ const targetOf = (hash) => {
  */
 export default function ScrollToHash() {
   const { pathname, hash, key } = useLocation();
+  // Entries made outside the router (skip link, edited address) all share the
+  // key "default", so the address is part of the identity too.
+  const entry = `${key} ${pathname}${hash}`;
   const type = useNavigationType();
   const lastPath = useRef(null);
 
@@ -48,25 +51,29 @@ export default function ScrollToHash() {
 
   // Remember this entry's position until it is left.
   useEffect(() => {
-    const save = () => positions.set(key, window.scrollY);
+    const save = () => positions.set(entry, window.scrollY);
     window.addEventListener("scroll", save, { passive: true });
     return () => window.removeEventListener("scroll", save);
-  }, [key]);
+  }, [entry]);
 
   useLayoutEffect(() => {
     const samePage = lastPath.current === pathname;
     const firstLoad = lastPath.current === null;
     lastPath.current = pathname;
 
-    if (type === "POP" && positions.has(key)) {
-      window.scrollTo({ top: positions.get(key), behavior: "instant" });
+    if (type === "POP" && positions.has(entry)) {
+      window.scrollTo({ top: positions.get(entry), behavior: "instant" });
       return undefined;
     }
     const behavior = samePage && !prefersReducedMotion() ? "smooth" : "instant";
     if (hash) {
       const go = () => {
         const el = targetOf(hash);
-        if (el) el.scrollIntoView({ behavior, block: "start" });
+        if (!el) return;
+        el.scrollIntoView({ behavior, block: "start" });
+        // Keyboard and screen reader users continue from the section too.
+        if (!el.hasAttribute("tabindex")) el.tabIndex = -1;
+        el.focus({ preventScroll: true });
       };
       const raf = requestAnimationFrame(go);
       return () => cancelAnimationFrame(raf);
@@ -78,7 +85,7 @@ export default function ScrollToHash() {
       if (main) main.focus({ preventScroll: true });
     }
     return undefined;
-  }, [pathname, hash, key, type]);
+  }, [pathname, hash, entry, type]);
 
   return null;
 }
