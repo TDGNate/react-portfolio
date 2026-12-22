@@ -259,3 +259,13 @@
     top: 340px;
   }
 }
+
+/* Safari 15 cannot clip one axis, so the hero holds its own gears in. */
+@supports not (overflow: clip) {
+  .hero {
+    overflow: hidden;
+  }
+  .hero-glow {
+    bottom: 0;
+  }
+}
