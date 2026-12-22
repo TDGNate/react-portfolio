@@ -84,7 +84,7 @@
   width: var(--s);
   aspect-ratio: 1;
   margin-top: calc(var(--s) / -2);
-  background: radial-gradient(closest-side,
+  background: radial-gradient(closest-side at 50% 50%,
     rgba(var(--gold), calc(0.2 * var(--gold-k))),
     rgba(var(--gold), calc(0.075 * var(--gold-k))) 36%,
     rgba(var(--gold), calc(0.02 * var(--gold-k))) 66%,
@@ -103,7 +103,7 @@
   right: 0;
   bottom: 0;
   height: 70%;
-  background: radial-gradient(50% 50%,
+  background: radial-gradient(ellipse 50% 50% at 50% 50%,
     rgba(var(--gold), calc(0.075 * var(--gold-k))),
     rgba(var(--gold), calc(0.03 * var(--gold-k))) 55%,
     rgba(var(--gold), 0));
