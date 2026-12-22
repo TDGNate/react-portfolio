@@ -47,16 +47,17 @@ const FRAMING = {
 
 /** The lead feature: the world at full width, the phones standing over it. */
 function Flagship() {
-  const root = useRef(null);
+  const phones = useRef(null);
   const { images } = makullveny;
 
   // The phones drift against the screenshot as the page moves (CSS reads --p).
-  useScrollProgress(root, (p) => {
-    root.current?.style.setProperty("--p", p.toFixed(4));
+  // Written on the phones' own box, so a frame restyles nothing else.
+  useScrollProgress(phones, (p) => {
+    phones.current?.style.setProperty("--p", p.toFixed(4));
   });
 
   return (
-    <section className="pj-flag" ref={root} aria-labelledby="pj-flag-title">
+    <section className="pj-flag" aria-labelledby="pj-flag-title">
       <div className="wrap">
         <Reveal media className="pj-world">
           <img
@@ -88,7 +89,7 @@ function Flagship() {
             </div>
           </Reveal>
 
-          <div className="pj-phones">
+          <div className="pj-phones" ref={phones}>
             {images.phones.map((phone, i) => (
               <Reveal key={phone.src} index={i} className="pj-phone-slot">
                 <div className="pj-phone">

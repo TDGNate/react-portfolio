@@ -23,9 +23,6 @@
 }
 
 /* ---- Makullveny ---------------------------------------------------------- */
-.pj-flag {
-  --p: 0.5;
-}
 .pj-world {
   border-radius: var(--r-media);
   background: var(--surface);
@@ -74,6 +71,7 @@
 }
 
 .pj-phones {
+  --p: 0.5;
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -153,6 +151,7 @@
   font-size: clamp(14px, 0.75vw, 19px);
   line-height: 1.6;
   color: var(--muted);
+  text-wrap: pretty;
 }
 /* The first band leads; the other two are quieter and mirror each other. */
 .pj-band:nth-of-type(1) .pj-band-title {
