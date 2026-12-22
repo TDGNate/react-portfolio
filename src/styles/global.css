@@ -342,6 +342,50 @@ section[tabindex="-1"]:focus {
   mix-blend-mode: normal;
 }
 
+/* ---- Paper: everything shown, dark ink whatever the theme --------------- */
+@media print {
+  .motion .reveal,
+  .motion .reveal-media {
+    opacity: 1;
+    transform: none;
+  }
+  html[data-theme] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-alt: #f3f1f8;
+    --surface: #ffffff;
+    --surface-2: #e9e5f2;
+    --line: rgba(35, 20, 60, 0.2);
+    --line-strong: rgba(35, 20, 60, 0.4);
+    --text: #1b1526;
+    --muted: #5d546c;
+    --accent: #6434d8;
+  }
+  html .nav,
+  html .skill-used,
+  html .journey-stage {
+    position: static;
+  }
+  html .faith {
+    --dawn: 1 !important;
+  }
+  .motion .journey-steps li > * {
+    color: var(--text) !important;
+  }
+}
+
+/* ---- Windows contrast themes: fills vanish, so shapes need borders ------- */
+@media (forced-colors: active) {
+  .btn {
+    border: 1px solid;
+  }
+  /* The system paints a box behind text, which would cover the line above. */
+  html .hero-word {
+    forced-color-adjust: none;
+    color: CanvasText;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
