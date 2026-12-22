@@ -126,12 +126,12 @@ export function drawPart(ctx, w, h, stage, c, opts = {}) {
     ctx.fill();
     ctx.globalAlpha = 1;
   };
-  const text = (str, x, y, alpha, align = "center") => {
+  const text = (str, x, y, alpha, color = c.muted) => {
     if (!labels) return;
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = c.muted;
+    ctx.fillStyle = color;
     ctx.font = `500 ${clamp(unit * 0.08, 11.5, 20)}px ${c.font}`;
-    ctx.textAlign = align;
+    ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(str, x, y);
     ctx.globalAlpha = 1;
@@ -213,7 +213,10 @@ export function drawPart(ctx, w, h, stage, c, opts = {}) {
 
   if (depth > 0.01 && solid > 0.01) {
     const base = pts.map(([x, y]) => project(x, y, -depth / 2));
+    // Neighbouring facets that face the same way become one wall, so a flat
+    // side is a single shape with no strips to show through.
     const walls = [];
+    const same = (a, b) => a && Math.abs(a.nx - b.nx) < 0.004;
     for (let i = 0; i < pts.length; i++) {
       const j = (i + 1) % pts.length;
       const ex = pts[j][0] - pts[i][0];
@@ -222,12 +225,22 @@ export function drawPart(ctx, w, h, stage, c, opts = {}) {
       const nx = (ey * cz + ex * sz) / len; // outward normal, after spin
       const ny = (ey * sz - ex * cz) / len;
       if (ny <= 0.001) continue;
-      walls.push({ i, j, nx, y: (top[i][1] + top[j][1]) / 2 });
+      const last = walls[walls.length - 1];
+      if (same(last, { nx }) && last.run[last.run.length - 1] === i) last.run.push(j);
+      else walls.push({ run: [i, j], nx });
     }
+    const [first, last] = [walls[0], walls[walls.length - 1]];
+    if (first !== last && same(first, last) && first.run[0] === last.run[last.run.length - 1]) {
+      first.run = [...last.run, ...first.run.slice(1)];
+      walls.pop();
+    }
+    walls.forEach((wall) => {
+      wall.y = (top[wall.run[0]][1] + top[wall.run[wall.run.length - 1]][1]) / 2;
+    });
     walls.sort((a, b) => a.y - b.y);
-    walls.forEach(({ i, j, nx }) => {
+    walls.forEach(({ run, nx }) => {
       ctx.beginPath();
-      trace([top[i], top[j], base[j], base[i]]);
+      trace([...run.map((k) => top[k]), ...run.map((k) => base[k]).reverse()]);
       const color = face(0.45 - nx * 0.16);
       fill(color, solid);
       if (solid > 0.98) line(color, 0.8); // closes hairlines between facets
@@ -333,7 +346,7 @@ export function drawPart(ctx, w, h, stage, c, opts = {}) {
       ctx.lineTo(p[0] + Math.cos(a - 2.2) * 8, p[1] + Math.sin(a - 2.2) * 8);
       ctx.closePath();
       fill(color, gizmo);
-      text(name, p[0] + Math.cos(a) * 27, p[1] + Math.sin(a) * 27, gizmo);
+      text(name, p[0] + Math.cos(a) * 27, p[1] + Math.sin(a) * 27, gizmo, color);
     });
   }
 
