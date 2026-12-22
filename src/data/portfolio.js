@@ -94,7 +94,7 @@ export const featuredProjects = [
 
 // ---- Highlights (Projects page) ----------------------------------------
 export const highlights = [
-  { title: "1st & 2nd Place", sub: "CBU Freshman robotics competitions" },
+  { title: "1st & 2nd Place", sub: "CBU freshman robotics competitions" },
   { title: "Shipped & Promoted Games", sub: "Built and grew online game projects" },
   { title: "Two Client Websites", sub: "Helped build full sites end-to-end" },
   { title: "First Degree Black Belt", sub: "ATA Taekwondo, earned at age 14" },

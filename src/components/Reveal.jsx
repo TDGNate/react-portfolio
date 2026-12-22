@@ -22,7 +22,7 @@ const getObserver = () => {
 
 /**
  * Brings its content in once, the first time it is seen.
- *   media   uncover with a clip instead of rising (screenshots, video)
+ *   media   rise and settle to size (screenshots, video)
  *   index   position in a group; each step adds 60ms
  * Content is visible from the start without JS or with reduced motion.
  */
