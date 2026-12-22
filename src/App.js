@@ -1,5 +1,5 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Navigate, Routes, Route } from "react-router-dom";
 
 // First, so section styles can override the shared ones.
 import "./styles/global.css";
@@ -23,6 +23,9 @@ export default function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/projects" element={<Projects />} />
+              {/* The files behind those pages on the host. */}
+              <Route path="/index.html" element={<Navigate to="/" replace />} />
+              <Route path="/projects.html" element={<Navigate to="/projects" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
