@@ -1,14 +1,34 @@
 import React, { useEffect, useRef } from "react";
 
+// One observer for the whole page.
+let observer;
+const getObserver = () => {
+  if (!observer) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          observer.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
+    );
+  }
+  return observer;
+};
+
 /**
- * Fades its content up (opacity 0 -> 1, translateY(24px) -> 0) the first time
- * it scrolls into view, via IntersectionObserver. After the transition it
- * clears the inline transform back to `none` — a lingering transform on an
- * ancestor triggers a Chromium backdrop-filter seam bug on the glass cards.
+ * Brings its content in once, the first time it is seen.
+ *   media   uncover with a clip instead of rising (screenshots, video)
+ *   index   position in a group; each step adds 60ms
+ * Content is visible from the start without JS or with reduced motion.
  */
 export default function Reveal({
   as: Tag = "div",
-  threshold = 0.15,
+  media = false,
+  index = 0,
+  className = "",
   style,
   children,
   ...rest
@@ -17,47 +37,16 @@ export default function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
-    const prefersReduced =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) {
-      el.style.opacity = "1";
-      el.style.transform = "none";
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const t = entry.target;
-            t.style.opacity = "1";
-            t.style.transform = "translateY(0)";
-            setTimeout(() => {
-              t.style.transform = "none";
-            }, 900);
-            observer.unobserve(t);
-          }
-        });
-      },
-      { threshold }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [threshold]);
+    const io = getObserver();
+    io.observe(el);
+    return () => io.unobserve(el);
+  }, []);
 
   return (
     <Tag
       ref={ref}
-      style={{
-        opacity: 0,
-        transform: "translateY(24px)",
-        transition: "opacity 0.8s ease, transform 0.8s ease",
-        ...style,
-      }}
+      className={`${media ? "reveal-media" : "reveal"} ${className}`.trim()}
+      style={index ? { ...style, "--i": index } : style}
       {...rest}
     >
       {children}

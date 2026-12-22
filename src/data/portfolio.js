@@ -1,56 +1,51 @@
 // Single source of truth for portfolio content.
-// Text is lifted verbatim from the Claude design handoff
-// (Home.dc.html / Projects.dc.html). The individual coding projects below are
-// Nate's real bootcamp/personal builds, shown as extra glass cards on the
-// Projects page with their real screenshots + links.
+// Every claim here comes from the resume, the project repos, or the project
+// sites. Do not add numbers or outcomes that are not backed by one of those.
 
-import {
-  Makullveny,
-  QuizCode,
-  TeamGenerator,
-  NoteTaker,
-  EComBackend,
-  ReadMeGen,
-  WeatherApp,
-  TechBlog,
-  PassGen,
-  MyTodos,
-  CalenderApp,
-  RpsGame,
-  Platello,
-  POPUmai,
-} from "../gifs/projects";
+import makDash from "../media/makullveny/dash.webp";
+import makDash900 from "../media/makullveny/dash-900.webp";
+import makSelah from "../media/makullveny/selah-am.webp";
+import makSelah900 from "../media/makullveny/selah-am-900.webp";
+import makPhoneToday from "../media/makullveny/phone-today.webp";
+import makPhoneLockIn from "../media/makullveny/phone-lockin.webp";
+import makPhoneSelah from "../media/makullveny/phone-selah.webp";
+import * as shots from "../media/projects";
 
 // ---- Hero ---------------------------------------------------------------
 export const hero = {
-  eyebrow: "Creative Builder · Mechanical Engineering Student",
-  title: "I like building things that feel simple — and work well.",
-  body: "I'm Christian McIlvenny — I go by Nate, short for my middle name, Nathaniel. A former game developer (Unreal Engine + Verse) who started out in web dev and still builds software while exploring AI. These days I'm studying Mechanical Engineering at California Baptist University.",
+  title: "I like building things that feel simple and work well.",
+  role: "Creative builder and mechanical engineering student",
+  body: "I’m Christian McIlvenny. I go by Nate, short for my middle name, Nathaniel. I started in web dev, made games in Unreal Engine and Verse, and still build software while I study at California Baptist University.",
 };
 
 // ---- About --------------------------------------------------------------
 export const about = {
-  eyebrow: "About",
-  title: "From game worlds to real-world design.",
+  // \u2060 (word joiner) keeps "real-world" on one line.
+  title: "From game worlds to real\u2060-\u2060world design.",
   paragraphs: [
-    "Mechanical Engineering student with a creative, technical background in coding, robotics, game development, and digital media. I enjoy building things with a team, solving practical problems, and learning tools that connect software with real-world design.",
-    "I value keeping things straightforward and uncluttered — in how I build, and how I communicate.",
+    "My background is in coding, robotics, game development and digital media. I like solving practical problems with a team, and learning the tools that connect software with things you can hold.",
+    "I’m patient, dependable, and I keep things straightforward and uncluttered, both in how I build and in how I communicate.",
   ],
 };
 
-export const values = [
-  "Straightforward",
-  "Uncluttered",
-  "Team-oriented",
-  "Patient",
-  "Dependable",
-];
-
-export const timeline = [
-  { label: "Web Dev", sub: "Where it started" },
-  { label: "Game Dev", sub: "Unreal Engine + Verse" },
-  { label: "Computer Science", sub: "CBU, before switching" },
-  { label: "Mechanical Engineering", sub: "CBU, now", current: true },
+// The four stops drawn by the scroll scene in the About section.
+export const journey = [
+  {
+    title: "Web development",
+    text: "Where it started. A cybersecurity teacher had us write our first line of Python. I taught myself to build websites, then earned a full-stack certificate at UC Riverside’s coding bootcamp.",
+  },
+  {
+    title: "Game development",
+    text: "Unreal Engine and Verse. I built, shipped and promoted my own games, which earned about $7K.",
+  },
+  {
+    title: "Computer science",
+    text: "My first major at California Baptist University, before I switched.",
+  },
+  {
+    title: "Mechanical engineering",
+    text: "What I study at CBU now. My teams took first and second place in the freshman robotics competitions.",
+  },
 ];
 
 // ---- Skills -------------------------------------------------------------
@@ -66,39 +61,32 @@ export const skillGroups = [
   { title: "Exploring with AI", items: ["Claude", "Codex", "MCP"] },
 ];
 
-// ---- Featured project categories (Home preview + Projects page) --------
+// ---- Work without a single screenshot: drawn with the part --------------
 export const featuredProjects = [
   {
     id: "game-dev",
-    kicker: "Unreal Engine · Verse",
+    stage: 1, // which form of the part illustrates it (src/lib/part.js)
+    kicker: "Unreal Engine and Verse",
     title: "Independent Game Development",
-    tagsShort: ["Unreal Engine", "Verse", "Game Design"],
     tags: ["Unreal Engine", "Verse", "Gameplay Systems", "Asset Creation"],
-    descShort:
-      "Built and shipped interactive game projects end-to-end — gameplay logic, assets, and polish — then promoted them across platforms, earning about $7K through user engagement.",
     descLong:
-      "Created interactive digital projects using Verse and Unreal Engine tools — gameplay logic, asset creation, and video/photo editing. Built, tested, and improved games, then promoted published projects across platforms, earning about $7K through user engagement while learning how to advertise.",
+      "Created interactive digital projects using Verse and Unreal Engine tools, from gameplay logic and asset creation to video and photo editing. Built, tested, and improved games, then promoted published projects across platforms, earning about $7K through user engagement while learning how to advertise.",
   },
   {
     id: "web-coding",
-    kicker: "UCR Bootcamp · Team Projects",
-    title: "Student Web & Coding Projects",
-    tagsShort: ["JavaScript", "HTML/CSS", "Team Projects"],
+    stage: 0,
+    kicker: "UCR coding bootcamp",
+    title: "Client Sites and Team Projects",
     tags: ["HTML", "CSS", "JavaScript", "JSON"],
-    descShort:
-      "Built responsive pages and small apps for two client-style projects at the UCR coding bootcamp, working with a team from planning to shipped site.",
     descLong:
       "Built responsive web pages, small applications, and team-based websites for two client-style projects using core web tools. Worked with classmates to organize tasks, troubleshoot code, communicate progress, and ship finished sites.",
   },
   {
     id: "robotics",
+    stage: 3,
     kicker: "California Baptist University",
     title: "Campus Robotics",
-    titleLong: "Campus Robotics & Team Projects",
-    tagsShort: ["Robotics", "LEGO Mechanics", "Teamwork"],
     tags: ["Robotics", "LEGO Mechanics", "Programming Logic", "Teamwork"],
-    descShort:
-      "Collaborated on small robotics builds at CBU — mechanical design, programming logic, and competition-day problem solving.",
     descLong:
       "Collaborated on small robotics builds using simple programming, LEGO-based mechanical design, and testing. Contributed ideas, helped adjust designs during challenges, and supported the team during competition-style events.",
   },
@@ -112,19 +100,36 @@ export const highlights = [
   { title: "First Degree Black Belt", sub: "ATA Taekwondo, earned at age 14" },
 ];
 
-// ---- Makullveny — current flagship (public landing page, private source) --
+// ---- Makullveny: the flagship (facts from its public site) ---------------
 export const makullveny = {
   title: "Makullveny",
-  thumbnail: Makullveny,
-  kicker: "TDG · Desktop Study App",
-  descShort:
-    "A local-first desktop study app in active development — a calm dashboard, a notes “Library Desk,” ambient study atmosphere, and student tools, all in one focused place.",
-  desc: "A local-first desktop study assistant in active development. It opens on a calm dashboard, then gives students focused spaces for notes, tools, ambience, and study music. The “Library Desk” lets you build books, bookshelves, and pages for classes and journals — with typed text, drawings, and imported images — while ambient sounds, a lofi radio, and warm cabin themes keep long study sessions calm. Notes stay on your computer by default.",
-  tagsShort: ["Desktop App", "Local-first", "Study Tools"],
-  tags: ["Desktop App", "Local-first", "Notes & Study Tools", "In development"],
+  tagline: "A cozy study app for students, on iPhone, Windows, macOS and Linux.",
+  desc: "Press Lock In and study. When you finish, a flower grows for your base in Selah, a little world built by the hours you focus. It pulls in classes and assignments from your school calendar, plans them into your day, and keeps notes on your own device. It’s free, and my brother and I build it together as TDG.",
+  tags: ["Desktop app", "iPhone app", "Local-first"],
   live: "https://tdg-org.github.io/makullveny-site/",
-  liveLabel: "View site",
+  liveLabel: "See Makullveny",
   privateSource: true,
+  images: {
+    dash: {
+      src: makDash,
+      srcSet: `${makDash900} 900w, ${makDash} 1600w`,
+      width: 1600,
+      height: 1012,
+      alt: "Makullveny’s dashboard: today’s classes, the next assignment with a Lock In button, a 25 minute focus timer and a study history chart",
+    },
+    selah: {
+      src: makSelah,
+      srcSet: `${makSelah900} 900w, ${makSelah} 1600w`,
+      width: 1600,
+      height: 1012,
+      alt: "Selah, the world inside Makullveny: a blue-roofed library in a pine clearing at golden hour",
+    },
+    phones: [
+      { src: makPhoneToday, alt: "Makullveny on iPhone: the Today page" },
+      { src: makPhoneLockIn, alt: "Makullveny on iPhone: a focus session with 17:36 left" },
+      { src: makPhoneSelah, alt: "Makullveny on iPhone: the Selah world" },
+    ].map((p) => ({ ...p, width: 440, height: 956 })),
+  },
 };
 
 // ---- Individual coding projects (Projects page grid) -------------------
@@ -134,14 +139,14 @@ export const makullveny = {
 export const codingProjects = [
   {
     title: "POP Umai",
-    thumbnail: POPUmai,
+    media: shots.popUmai,
     desc: "Collaborative full-stack app for a local business owner and her company, POP Umai. Turned the client's ideas into reality, with authentication guarding an admin dashboard for managing all her events.",
     tags: ["Node.js", "Express", "Handlebars", "MySQL", "Sequelize", "Bootstrap"],
     repo: "https://github.com/PreDevz/POP-Umai",
   },
   {
     title: "Platello",
-    thumbnail: Platello,
+    media: shots.platello,
     desc: "Cheers to a new dish! A site that recommends foods and drinks based on your preferences, powered by the Spoonacular and CocktailDB APIs.",
     tags: ["HTML", "CSS", "JavaScript", "Materialize", "jQuery", "API"],
     repo: "https://github.com/PreDevz/Platello",
@@ -149,21 +154,21 @@ export const codingProjects = [
   },
   {
     title: "N8 Tech Blog",
-    thumbnail: TechBlog,
+    media: shots.techBlog,
     desc: "Full-stack CMS-style blog where developers can create posts and comment on others'. Each user has a dashboard to view, update, and delete their own posts and comments.",
     tags: ["Node.js", "Express", "Handlebars", "MySQL", "Sequelize", "Bootstrap"],
     repo: "https://github.com/TDGNate/Tech-Blog",
   },
   {
     title: "E-Commerce Backend",
-    thumbnail: EComBackend,
-    desc: "A backend for an e-commerce site with a full REST API — routes to read all data, read specific records, create, update, and delete items from the database.",
+    media: shots.ecommerce,
+    desc: "A backend for an e-commerce site with a full REST API: routes to read all data, read specific records, and create, update or delete items in the database.",
     tags: ["Node.js", "Express", "API", "MySQL", "Sequelize"],
     repo: "https://github.com/TDGNate/E-Commerce-Backend",
   },
   {
     title: "Weather App",
-    thumbnail: WeatherApp,
+    media: shots.weather,
     desc: "Search any city for its temperature, wind speed, humidity, and UV index, plus a 5-day forecast. Your last 8 searches are saved and clickable to look up again.",
     tags: ["HTML", "CSS", "JavaScript", "API"],
     repo: "https://github.com/TDGNate/Weather-site",
@@ -171,7 +176,7 @@ export const codingProjects = [
   },
   {
     title: "Quiz Code",
-    thumbnail: QuizCode,
+    media: shots.quiz,
     desc: "A quick timed coding quiz that tests your front-end knowledge and tracks your score. Save your initials to the local leaderboard when the game ends.",
     tags: ["HTML", "CSS", "JavaScript"],
     repo: "https://github.com/TDGNate/Quiz-Code",
@@ -179,36 +184,36 @@ export const codingProjects = [
   },
   {
     title: "Team Profile Generator",
-    thumbnail: TeamGenerator,
+    media: shots.teamGenerator,
     desc: "A command-line app that takes a team's details and generates an HTML page displaying each member's name, role, id, email, and office number or GitHub.",
     tags: ["HTML", "CSS", "Node.js", "Bootstrap", "npm"],
     repo: "https://github.com/TDGNate/Team-profile-generator",
   },
   {
     title: "README Generator",
-    thumbnail: ReadMeGen,
-    desc: "Quickly create a polished, high-quality README from the command line — title, description, usage, and an optional auto-linked table of contents.",
+    media: shots.readmeGenerator,
+    desc: "Quickly create a polished, high-quality README from the command line: title, description, usage, and an optional auto-linked table of contents.",
     tags: ["JavaScript", "npm", "Node.js"],
     repo: "https://github.com/TDGNate/Readme-Generator",
   },
   {
     title: "Note Taker",
-    thumbnail: NoteTaker,
+    media: shots.noteTaker,
     desc: "An app that saves your notes (title + body) to a JSON file, with an Express backend handling the reads and writes.",
     tags: ["HTML", "CSS", "JavaScript", "Node.js", "Express"],
     repo: "https://github.com/TDGNate/Note-Taker",
   },
   {
     title: "Password Generator",
-    thumbnail: PassGen,
-    desc: "Generate a password on your terms — prompts let you include uppercase, lowercase, numbers, and special characters at the length you choose.",
+    media: shots.passwordGenerator,
+    desc: "Generate a password on your terms. Prompts let you include uppercase, lowercase, numbers, and special characters at the length you choose.",
     tags: ["HTML", "CSS", "JavaScript"],
     repo: "https://github.com/TDGNate/Nates-password-generation",
     live: "https://tdgnate.github.io/Nates-password-generation/",
   },
   {
     title: "My Todos",
-    thumbnail: MyTodos,
+    media: shots.todos,
     desc: "A to-do app that stores your list in local storage for your next visit. Remove single items with the trash icon or clear everything at once.",
     tags: ["HTML", "CSS", "JavaScript", "Font Awesome"],
     repo: "https://github.com/TDGNate/My-Todos",
@@ -216,7 +221,7 @@ export const codingProjects = [
   },
   {
     title: "Calendar App",
-    thumbnail: CalenderApp,
+    media: shots.calendar,
     desc: "A simple work-day scheduler that saves each time block's notes to local storage and color-codes blocks by whether they're in the past, present, or future.",
     tags: ["HTML", "CSS", "JavaScript", "jQuery"],
     repo: "https://github.com/TDGNate/Calender-App",
@@ -224,94 +229,31 @@ export const codingProjects = [
   },
   {
     title: "Rock Paper Scissors",
-    thumbnail: RpsGame,
-    desc: "My first browser game — rock paper scissors against a bot, with smoothly animated elements and a background that shifts color on a win or loss.",
+    media: shots.rps,
+    desc: "My first browser game: rock paper scissors against a bot, with smoothly animated elements and a background that shifts color on a win or loss.",
     tags: ["HTML", "CSS", "JavaScript"],
     repo: "https://github.com/TDGNate/Rock-Paper-Scissors",
     live: "https://tdgnate.github.io/Rock-Paper-Scissors/",
   },
 ];
 
-// ---- Home "Selected Projects" (categories + featured real projects) -----
-const _n8 = codingProjects.find((p) => p.title === "N8 Tech Blog");
-
-const _gameDev = featuredProjects[0]; // Independent Game Development
-
-export const homeFeatured = [
-  {
-    key: "makullveny",
-    title: makullveny.title,
-    thumbnail: makullveny.thumbnail,
-    bannerLabel: null,
-    desc: makullveny.descShort,
-    tags: makullveny.tagsShort,
-    live: makullveny.live,
-    liveLabel: makullveny.liveLabel,
-  },
-  {
-    key: "n8",
-    title: _n8.title,
-    thumbnail: _n8.thumbnail,
-    bannerLabel: null,
-    desc: _n8.desc,
-    tags: _n8.tags.slice(0, 3),
-    repo: _n8.repo,
-  },
-  {
-    key: _gameDev.id,
-    title: _gameDev.title,
-    thumbnail: null,
-    bannerLabel: _gameDev.kicker,
-    desc: _gameDev.descShort,
-    tags: _gameDev.tagsShort,
-  },
+// Most important first, simplest builds last.
+const ORDER = [
+  "N8 Tech Blog",
+  "POP Umai",
+  "Platello",
+  "E-Commerce Backend",
+  "Weather App",
+  "Note Taker",
+  "Team Profile Generator",
+  "README Generator",
+  "Calendar App",
+  "Quiz Code",
+  "Password Generator",
+  "My Todos",
+  "Rock Paper Scissors",
 ];
-
-// ---- Projects page: one importance-ordered stack ------------------------
-// Most important first (the main-page projects), down to the simplest builds.
-const _byTitle = (name) => codingProjects.find((p) => p.title === name);
-
-const _catCard = (c) => ({
-  key: c.id,
-  bannerLabel: c.kicker,
-  kicker: c.kicker,
-  title: c.titleLong || c.title,
-  desc: c.descLong,
-  tags: c.tags,
-});
-const _projCard = (p) => ({
-  key: p.title,
-  image: p.thumbnail,
-  imageAlt: `${p.title} screenshot`,
-  kicker: p.kicker,
-  title: p.title,
-  desc: p.desc,
-  tags: p.tags,
-  live: p.live,
-  liveLabel: p.liveLabel,
-  repo: p.repo,
-  privateSource: p.privateSource,
-});
-
-export const projectsPageOrder = [
-  _projCard(makullveny),
-  _projCard(_byTitle("N8 Tech Blog")),
-  _catCard(featuredProjects[0]), // Independent Game Development
-  _catCard(featuredProjects[1]), // Student Web & Coding Projects
-  _catCard(featuredProjects[2]), // Campus Robotics & Team Projects
-  _projCard(_byTitle("POP Umai")),
-  _projCard(_byTitle("Platello")),
-  _projCard(_byTitle("E-Commerce Backend")),
-  _projCard(_byTitle("Weather App")),
-  _projCard(_byTitle("Note Taker")),
-  _projCard(_byTitle("Team Profile Generator")),
-  _projCard(_byTitle("README Generator")),
-  _projCard(_byTitle("Calendar App")),
-  _projCard(_byTitle("Quiz Code")),
-  _projCard(_byTitle("Password Generator")),
-  _projCard(_byTitle("My Todos")),
-  _projCard(_byTitle("Rock Paper Scissors")),
-];
+codingProjects.sort((a, b) => ORDER.indexOf(a.title) - ORDER.indexOf(b.title));
 
 // ---- Contact / footer ---------------------------------------------------
 export const RESUME_URL = `${process.env.PUBLIC_URL}/Christian-McIlvenny-Resume.pdf`;
