@@ -110,7 +110,14 @@ export default function Nav() {
   ));
 
   return (
-    <header className="nav" ref={nav}>
+    <header
+      className="nav"
+      ref={nav}
+      onBlur={(e) => {
+        // Tabbing out of the open menu closes it.
+        if (e.relatedTarget && !nav.current.contains(e.relatedTarget)) setOpen(false);
+      }}
+    >
       <nav className="nav-bar" aria-label="Main">
         <Link to="/" className="nav-logo" aria-label="Nate Mc, home">
           Nate Mc
