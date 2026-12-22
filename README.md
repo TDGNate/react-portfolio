@@ -61,8 +61,9 @@ npm start          # http://localhost:3000
 
 ## Deploy
 
-GitHub Pages with a custom domain (`public/CNAME`). `public/404.html` sends
-deep links such as `/projects` back into the app.
+GitHub Pages with a custom domain (`public/CNAME`). The build copies
+`index.html` to `projects.html`, so `/projects` loads directly.
+`public/404.html` sends any other address back into the app.
 
 ```bash
 npm run deploy     # builds, then publishes build/ to the gh-pages branch
