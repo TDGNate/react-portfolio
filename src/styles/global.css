@@ -3,6 +3,7 @@
    preloaded from a stable URL. Rules of use: docs/redesign-blueprint.md */
 
 :root {
+  --svh: 1vh; /* 1% of the visible height; svh where supported, see below */
   --big: 1; /* raises every size cap on 4K-class screens, see below */
   --font: "Natemci Sans", "Natemci Fallback", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -19,6 +20,12 @@
   --sky: #38bdf8;
   --fill: #6d3fe8; /* solid buttons: 5.9:1 against white */
   --fill-hover: #7c50f2;
+}
+
+@supports (height: 1svh) {
+  :root {
+    --svh: 1svh;
+  }
 }
 
 [data-theme="dark"] {
