@@ -2,7 +2,7 @@
   position: sticky;
   z-index: 60;
   top: 14px;
-  width: min(max(1080px, 52vw), 100% - 28px);
+  width: min(var(--wrap), 100% - 28px);
   margin: 14px auto 0;
 }
 .nav-bar,
