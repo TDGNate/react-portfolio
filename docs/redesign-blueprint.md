@@ -1,7 +1,7 @@
-# Redesign blueprint (December 2026)
+# Design guide
 
-The plan every page and every contributor works from. If code and this file
-disagree, fix one of them.
+The design and performance rules for natemci.com. If the code and this file
+disagree, find out which is newer and update the other.
 
 ## The idea: one part, four ways
 
@@ -12,20 +12,19 @@ scroll: a flat `<div>`, a game block, a graph, a dimensioned gear. That object
 meshed gears behind the portrait, and the artwork for project categories that
 have no screenshot. No stock decoration anywhere else.
 
-## What was wrong
+## Choices to keep, and why
 
-| Problem | Fix |
-| --- | --- |
-| 15.6 MB of GIFs on /projects | H.264 loops plus WebP posters (1.1 MB), fetched only near the viewport |
-| Hero re-rendered React on every mouse move | CSS variables from a loop that parks when settled |
-| Blur filters on ten drifting blobs, cut off with hard edges | Full-bleed radial gradients, no filter |
-| Backdrop blur on every card and pill | Real glass on the nav and hero frame only |
-| Light mode: invisible timeline dots, white pills on white | CSS-variable themes, contrast checked in both |
-| White text on the sky end of the button gradient (about 2:1) | Solid violet fill |
-| Theme flashed light before React loaded | Theme set in `index.html` before first paint |
-| Unknown URLs rendered an empty page | A real 404 route |
-| Back button always jumped to the top | Scroll position restored |
-| Makullveny shown as a stretched 256px icon | Real product screens |
+- Project clips are H.264 loops with WebP posters, fetched only near the
+  viewport. As GIFs they weighed 15.6 MB.
+- Pointer movement drives CSS variables from a loop that parks when settled, so
+  the hero never re-renders React on a mouse move.
+- Glows are full-bleed radial gradients. Blur filters were slow and cut off with
+  hard edges.
+- Backdrop blur is real glass, on the nav and hero frame only.
+- Buttons are solid violet. White text on a gradient's sky end is about 2:1.
+- The theme is set in `index.html` before first paint, so it never flashes.
+- Unknown addresses get a real 404 page, and Back restores the scroll position.
+- Makullveny is shown with real product screens, not a stretched icon.
 
 ## Looks generated: do not do this
 
@@ -77,19 +76,6 @@ have no screenshot. No stock decoration anywhere else.
 - No layout shift: every image and video has a set aspect ratio
 - No horizontal overflow from 280px to 5120px
 - WCAG AA text contrast in both themes; full keyboard use; visible focus
-
-## Work split
-
-| Stream | Files | Owner |
-| --- | --- | --- |
-| Foundation, nav, hero, About scene | `global.css`, `lib/`, `hooks/`, `ui.jsx`, `Nav`, `Hero`, `About` | lead |
-| A. Projects page | `pages/Projects.jsx`, `styles/projects-page.css` | agent |
-| B. Home projects and skills | `sections/ProjectsPreview.jsx`, `sections/Skills.jsx`, `styles/home-work.css` | agent |
-| C. Faith, contact, footer, 404 | `sections/Faith.jsx`, `sections/Contact.jsx`, `SiteFooterMark.jsx`, `pages/NotFound.jsx`, `styles/closing.css` | agent |
-| Review, performance, release | everything | lead |
-
-Rules: touch only your files, commit small and often, check your work in dark,
-light, 390px and 1440px before calling it done.
 
 ## Screen sizes
 
