@@ -379,6 +379,16 @@ section[tabindex="-1"]:focus {
   .btn {
     border: 1px solid;
   }
+  html .nav-bar,
+  html .nav-menu {
+    border: 1px solid;
+    background: Canvas;
+  }
+  html .nav-link::after,
+  html .pj-filter::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
   /* The system paints a box behind text, which would cover the line above. */
   html .hero-word {
     forced-color-adjust: none;
