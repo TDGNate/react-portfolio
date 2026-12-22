@@ -1,7 +1,7 @@
 import React, { useCallback, useRef } from "react";
 import Reveal from "../Reveal";
 import PartCanvas from "../PartCanvas";
-import { useScrollProgress, clamp } from "../../hooks/motion";
+import { useScrollProgress, clamp, prefersReducedMotion } from "../../hooks/motion";
 import { about, journey } from "../../data/portfolio";
 import "../../styles/about.css";
 
@@ -22,9 +22,13 @@ export default function About() {
 
   const onProgress = useCallback((p) => {
     const last = journey.length - 1;
-    // Past the final step the finished gears keep turning with the scroll.
-    if (part.current) part.current.draw(hold(clamp(p, 0, last)), (p - last) * 1.5);
     const index = Math.round(clamp(p, 0, last));
+    // Past the final step the finished gears keep turning with the scroll.
+    // With reduced motion each chapter simply shows its finished drawing.
+    if (part.current) {
+      if (prefersReducedMotion()) part.current.draw(index, 0);
+      else part.current.draw(hold(clamp(p, 0, last)), (p - last) * 1.5);
+    }
     if (index !== active.current && steps.current) {
       active.current = index;
       [...steps.current.children].forEach((li, i) => {
