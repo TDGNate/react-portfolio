@@ -62,7 +62,7 @@ function Flagship() {
           <img
             src={images.selah.src}
             srcSet={images.selah.srcSet}
-            sizes="(max-width: 600px) 120vw, (min-width: 2200px) 1440px, (min-width: 1352px) 1240px, 92vw"
+            sizes="(max-width: 600px) 120vw, (min-width: 1772px) 70vw, (min-width: 1352px) 1240px, 92vw"
             width={images.selah.width}
             height={images.selah.height}
             alt={images.selah.alt}

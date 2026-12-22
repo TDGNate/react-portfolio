@@ -3,16 +3,6 @@
 .pj {
   padding-bottom: 56px;
 }
-@media (min-width: 1600px) {
-  .pj {
-    --wrap: 1360px;
-  }
-}
-@media (min-width: 2200px) {
-  .pj {
-    --wrap: 1440px;
-  }
-}
 
 /* ---- Header ------------------------------------------------------------- */
 .pj-head {
@@ -24,7 +14,7 @@
   padding-bottom: clamp(36px, 4.6vw, 72px);
 }
 .pj-h1 {
-  font-size: clamp(40px, 6.5vw, 96px);
+  font-size: clamp(40px, 6.5vw, clamp(96px, 5.2vw, 150px));
   line-height: 0.98;
 }
 .pj-head .lede {
@@ -57,12 +47,12 @@
   padding-top: clamp(32px, 4vw, 64px);
 }
 .pj-flag-title {
-  font-size: clamp(40px, 6vw, 88px);
+  font-size: clamp(40px, 6vw, clamp(88px, 4.7vw, 136px));
 }
 .pj-flag-tagline {
   max-width: 22em;
   margin-top: 18px;
-  font-size: clamp(19px, 1.9vw, 26px);
+  font-size: clamp(19px, 1.9vw, clamp(26px, 1.4vw, 36px));
   font-weight: 600;
   line-height: 1.35;
   color: var(--accent);
@@ -80,7 +70,7 @@
   margin-top: 30px;
 }
 .pj-private {
-  font-size: 15px;
+  font-size: clamp(15px, 0.8vw, 20px);
 }
 
 .pj-phones {
@@ -137,33 +127,36 @@
 .pj-art {
   position: relative;
   aspect-ratio: 4 / 3;
+  max-height: 80svh;
+  width: 100%;
 }
 .pj-art .part-canvas {
   position: absolute;
   inset: 0;
 }
 .pj-band-title {
-  font-size: clamp(28px, 3.3vw, 46px);
+  font-size: clamp(28px, 3.3vw, clamp(46px, 2.5vw, 66px));
   line-height: 1.08;
 }
 .pj-band-where {
+  font-size: clamp(17px, 0.9vw, 23px);
   margin: 12px 0 18px;
   font-weight: 600;
   color: var(--accent);
 }
 .pj-band-copy .lede {
   max-width: 30em;
-  font-size: clamp(16px, 1.25vw, 18px);
+  font-size: clamp(16px, 1.25vw, clamp(18px, 1vw, 26px));
 }
 .pj-tags {
   margin-top: 16px;
-  font-size: 14px;
+  font-size: clamp(14px, 0.75vw, 19px);
   line-height: 1.6;
   color: var(--muted);
 }
 /* The first band leads; the other two are quieter and mirror each other. */
 .pj-band:nth-of-type(1) .pj-band-title {
-  font-size: clamp(32px, 3.6vw, 52px);
+  font-size: clamp(32px, 3.6vw, clamp(52px, 2.9vw, 76px));
 }
 .pj-band:nth-of-type(2) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
@@ -202,7 +195,7 @@
   border: 0;
   background: none;
   font-weight: 600;
-  font-size: 16px;
+  font-size: clamp(16px, 0.86vw, 22px);
   color: var(--muted);
   cursor: pointer;
   transition: color 200ms ease, transform 160ms var(--ease-out);
@@ -228,7 +221,7 @@
   transform: none;
 }
 .pj-count {
-  font-size: 13px;
+  font-size: 0.82em;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--muted);
@@ -277,14 +270,14 @@
 }
 .pj-item-title {
   margin-top: 22px;
-  font-size: clamp(23px, 2vw, 30px);
+  font-size: clamp(23px, 2vw, clamp(30px, 1.55vw, 40px));
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 .pj-item-desc {
   max-width: 36em;
   margin-top: 10px;
-  font-size: 16px;
+  font-size: clamp(16px, 0.86vw, 22px);
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -293,6 +286,7 @@
   margin-bottom: 10px;
 }
 .pj-links {
+  font-size: clamp(17px, 0.9vw, 23px);
   display: flex;
   flex-wrap: wrap;
   column-gap: 26px;
@@ -390,7 +384,7 @@
   border-bottom: 1px solid var(--line);
 }
 .pj-highlights h3 {
-  font-size: clamp(26px, 3.6vw, 52px);
+  font-size: clamp(26px, 3.6vw, clamp(52px, 2.8vw, 76px));
   line-height: 1.1;
 }
 
@@ -450,6 +444,10 @@
     width: min(100%, 560px);
     margin-inline: auto;
   }
+  /* Less empty air around the drawing once it sits above the text. */
+  .pj-art {
+    aspect-ratio: 16 / 11;
+  }
   .pj-highlights li {
     gap: 6px;
   }
@@ -475,5 +473,43 @@
   }
   .pj-filter {
     justify-content: space-between;
+  }
+}
+
+/* ---- Short windows: laptops and phones on their side ---------------------- */
+@media (min-width: 861px) and (max-height: 760px) {
+  .pj-head {
+    padding-top: 40px;
+    padding-bottom: 36px;
+  }
+  .pj-h1 {
+    font-size: clamp(40px, 5.4vw, 76px);
+  }
+}
+@media (max-height: 500px) {
+  .pj-head {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .pj-world img {
+    max-height: 100svh;
+  }
+}
+/* Sideways phones are wide enough for art beside its text. */
+@media (min-width: 640px) and (max-width: 860px) and (max-height: 500px) {
+  .pj-band,
+  .pj-band:nth-of-type(2),
+  .pj-band:nth-of-type(3) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+  .pj-head {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+  }
+  .pj-h1 {
+    font-size: 48px;
+  }
+  .pj-phones {
+    width: 420px;
   }
 }
