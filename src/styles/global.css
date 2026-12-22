@@ -132,6 +132,7 @@ main:focus {
 /* overflow-x: clip contains bleeding art without becoming a scroll container,
    which would break position: sticky. */
 .shell {
+  display: flow-root; /* keeps the nav margin inside, so pages fit exactly */
   position: relative;
   min-height: 100vh;
   min-height: 100svh;

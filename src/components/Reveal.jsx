@@ -7,15 +7,14 @@ const getObserver = () => {
     observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          // Anything already scrolled past counts as seen, so a fast jump
-          // never leaves a gap behind.
-          const passed = entry.boundingClientRect.bottom < 0;
-          if (!entry.isIntersecting && !passed) return;
+          if (!entry.isIntersecting) return;
           entry.target.classList.add("is-in");
           observer.unobserve(entry.target);
         });
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.05 }
+      // The top edge is far above the page: anything scrolled past counts as
+      // seen, so jumping over a section never leaves a gap behind.
+      { rootMargin: "100000px 0px -10% 0px", threshold: 0 }
     );
   }
   return observer;
