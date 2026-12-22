@@ -1,0 +1,172 @@
+.nav {
+  position: sticky;
+  z-index: 60;
+  top: 14px;
+  width: min(1080px, 100% - 28px);
+  margin: 14px auto 0;
+}
+.nav-bar,
+.nav-menu {
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  box-shadow: var(--glass-edge), var(--shadow-small);
+}
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--nav-h);
+  padding: 0 9px 0 22px;
+  border-radius: 999px;
+}
+.nav-logo {
+  font-weight: 660;
+  font-stretch: 114%;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+}
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 200ms ease;
+}
+/* The marker grows from the middle under the section being read. */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 280ms var(--ease-out);
+}
+.nav-link[aria-current] {
+  color: var(--text);
+}
+.nav-link[aria-current]::after {
+  transform: none;
+}
+.nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.theme-switch,
+.nav-burger {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 160ms var(--ease-out);
+}
+.theme-switch:active,
+.nav-burger:active {
+  transform: scale(0.94);
+}
+.nav-burger {
+  display: none;
+}
+
+.ts-disc,
+.ts-shade,
+.ts-rays {
+  transform-origin: 12px 12px;
+  transition: transform 420ms var(--ease-out), opacity 220ms ease;
+}
+[data-theme="dark"] .ts-rays {
+  opacity: 0;
+  transform: rotate(-50deg) scale(0.6);
+}
+[data-theme="light"] .ts-shade {
+  transform: translate(12px, -10px);
+}
+[data-theme="light"] .ts-disc {
+  transform: scale(0.62);
+}
+
+.nav-menu {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    color: var(--text);
+  }
+  .theme-switch:hover,
+  .nav-burger:hover {
+    background: var(--line);
+  }
+}
+
+@media (max-width: 800px) {
+  .nav-links {
+    display: none;
+  }
+  .nav-burger {
+    display: grid;
+  }
+  .nav-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: block;
+    padding: 10px;
+    border-radius: 24px;
+    /* Menu text sits over page content, so it needs a denser backing. */
+    background: var(--surface);
+    transform-origin: 100% 0;
+    transform: scale(0.96) translateY(-6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 200ms var(--ease-out), opacity 160ms ease,
+      visibility 0s 200ms;
+  }
+  .nav-menu[data-open="true"] {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .nav-menu .nav-link {
+    min-height: 52px;
+    padding: 0 16px;
+    font-size: 20px;
+    font-weight: 560;
+    color: var(--text);
+  }
+  .nav-menu .nav-link::after {
+    left: auto;
+    right: 18px;
+    bottom: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: scale(0);
+  }
+  .nav-menu .nav-link[aria-current]::after {
+    transform: none;
+  }
+}
