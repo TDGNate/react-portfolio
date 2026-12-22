@@ -4,10 +4,12 @@ import { prefersReducedMotion } from "../hooks/motion";
 const savesData = () =>
   typeof navigator !== "undefined" && Boolean(navigator.connection?.saveData);
 
+const SETTLE = 180; // ms without scrolling
+
 /**
  * A project screenshot, or a silent loop with the screenshot as its poster.
  * The video file is only requested once the frame is near the viewport, plays
- * while mostly on screen, and can always be paused. Reduced motion and
+ * while mostly on screen once scrolling settles, and can always be paused. Reduced motion and
  * Save-Data get the poster alone.
  *   fit, position, background   how the shot sits in its 16:10 frame
  */
@@ -54,15 +56,30 @@ export default function ProjectMedia({
 
   useEffect(() => {
     const el = player.current;
-    if (!el || !near) return;
-    if (onScreen && !paused) {
+    if (!el || !near) return undefined;
+    if (!onScreen || paused) {
+      el.pause();
+      return undefined;
+    }
+    // Starting a decoder mid-scroll drops frames, so wait for a still page.
+    let timer;
+    const start = () => {
+      window.removeEventListener("scroll", wait);
       // Autoplay can be refused (low power mode): offer the play button then.
       el.play()?.catch((error) => {
         if (error.name === "NotAllowedError") setPaused(true);
       });
-    } else {
-      el.pause();
-    }
+    };
+    const wait = () => {
+      clearTimeout(timer);
+      timer = setTimeout(start, SETTLE);
+    };
+    wait();
+    window.addEventListener("scroll", wait, { passive: true });
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("scroll", wait);
+    };
   }, [near, onScreen, paused]);
 
   const look = { objectFit: fit, objectPosition: position };
