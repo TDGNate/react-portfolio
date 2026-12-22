@@ -217,7 +217,8 @@ function Builds() {
       // Nothing to animate for items that are off screen before and after.
       const seen = (r) => r && r.bottom > 0 && r.top < window.innerHeight;
       if (!seen(from) && !seen(to)) return;
-      if (!from) {
+      // Fade in newcomers, and cards that change shape to fill the last row.
+      if (!from || Math.abs(from.width - to.width) > 1) {
         el.animate(
           [{ opacity: 0, transform: "scale(0.96)" }, { opacity: 1, transform: "none" }],
           MOVE
