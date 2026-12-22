@@ -1,123 +1,313 @@
-/* Global styles for the redesigned portfolio.
-   Theme-dependent colors live in inline styles (see src/theme/tokens.js);
-   this file holds the pieces that must be real CSS: keyframes, the mobile-nav
-   media query, base resets, and the :hover interactions the design describes. */
+/* Theme tokens, base type and shared primitives. Section styles live beside
+   this file. The @font-face rules are in public/index.html so the font can be
+   preloaded from a stable URL. Rules of use: docs/redesign-blueprint.md */
 
+:root {
+  --font: "Natemci Sans", "Natemci Fallback", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --gutter: clamp(20px, 4.4vw, 56px);
+  --wrap: 1240px;
+  --nav-h: 58px;
+  --r-media: 18px;
+  --r-small: 12px;
+
+  --violet: #8b5cf6;
+  --sky: #38bdf8;
+  --fill: #6d3fe8; /* solid buttons: 5.9:1 against white */
+  --fill-hover: #7c50f2;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0810;
+  --bg-alt: #120e1a;
+  --surface: #181322;
+  --surface-2: #211a2e;
+  --line: rgba(236, 228, 255, 0.13);
+  --line-strong: rgba(236, 228, 255, 0.26);
+  --text: #f3f0f9;
+  --muted: #aca4bb;
+  --accent: #b79bff;
+  --glow-1: rgba(139, 92, 246, 0.3);
+  --glow-2: rgba(56, 189, 248, 0.17);
+  --nav-bg: rgba(20, 15, 29, 0.66);
+  --glass: linear-gradient(150deg, rgba(150, 110, 250, 0.2), rgba(56, 189, 248, 0.12)), rgba(255, 255, 255, 0.04);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.7);
+  --shadow-small: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f7fb;
+  --bg-alt: #efecf5;
+  --surface: #ffffff;
+  --surface-2: #e9e5f2;
+  --line: rgba(35, 20, 60, 0.14);
+  --line-strong: rgba(35, 20, 60, 0.3);
+  --text: #1b1526;
+  --muted: #5d546c;
+  --accent: #6434d8;
+  --glow-1: rgba(139, 92, 246, 0.24);
+  --glow-2: rgba(56, 189, 248, 0.24);
+  --nav-bg: rgba(255, 255, 255, 0.72);
+  --glass: linear-gradient(150deg, rgba(139, 92, 246, 0.2), rgba(56, 189, 248, 0.2)), rgba(255, 255, 255, 0.5);
+  --glass-edge: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+  --shadow: 0 26px 60px -22px rgba(48, 26, 90, 0.34);
+  --shadow-small: 0 10px 28px -12px rgba(48, 26, 90, 0.24);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 html {
   scroll-behavior: smooth;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
 }
 body {
   margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-* {
-  box-sizing: border-box;
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote {
+  margin: 0;
+  padding: 0;
 }
-::selection {
-  background: rgba(90, 190, 150, 0.35);
+ul,
+ol {
+  list-style: none;
+}
+img,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
 }
 a {
   color: inherit;
   text-decoration: none;
 }
-a:hover {
-  opacity: 0.82;
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--fill);
+  color: #fff;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+main:focus {
+  outline: none;
 }
 
-/* ---- Keyframes -------------------------------------------------------- */
-@keyframes floatY {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+/* overflow-x: clip contains bleeding art without becoming a scroll container,
+   which would break position: sticky. */
+.shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
 }
-@keyframes floatY2 {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(16px);
-  }
+
+/* ---- Layout and type --------------------------------------------------- */
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
 }
-@keyframes floatY3 {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+.section {
+  position: relative;
+  padding-block: clamp(88px, 12vw, 168px);
 }
-@keyframes spinSlow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+[id] {
+  scroll-margin-top: 96px;
 }
-@keyframes glint {
-  0% {
-    background-position: 200% 0;
+.display {
+  font-weight: 640;
+  font-stretch: 114%;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.h1 {
+  font-size: clamp(40px, 6.2vw, 84px);
+}
+.h2 {
+  font-size: clamp(34px, 5vw, 66px);
+}
+.h3 {
+  font-size: clamp(24px, 2.6vw, 34px);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+}
+.lede {
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.muted {
+  color: var(--muted);
+}
+
+/* ---- Buttons and links ------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-solid {
+  background: var(--fill);
+  color: #fff;
+}
+.btn-line {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+}
+.btn-small {
+  min-height: 40px;
+  padding: 0 17px;
+  font-size: 14.5px;
+}
+.btn svg,
+.text-link svg {
+  flex: none;
+  transition: transform 220ms var(--ease-out);
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) /
+    100% 1.5px no-repeat;
+  transition: background-size 320ms var(--ease-out), color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-solid:hover {
+    background: var(--fill-hover);
   }
-  100% {
-    background-position: -200% 0;
+  .btn-line:hover {
+    background: var(--line);
+  }
+  .btn:hover .i-out,
+  .text-link:hover .i-out {
+    transform: translate(2px, -2px);
+  }
+  .btn:hover .i-right,
+  .text-link:hover .i-right {
+    transform: translateX(4px);
+  }
+  .text-link:hover {
+    color: var(--accent);
   }
 }
 
-/* ---- Nav link hover glow --------------------------------------------- */
-[data-navlink] {
-  transition: color 0.25s ease, text-shadow 0.25s ease;
+/* ---- Reveal ------------------------------------------------------------ */
+/* Hidden only when JS has flagged motion as allowed (html.motion). */
+.motion .reveal {
+  opacity: 0;
+  transform: translateY(26px);
 }
-[data-theme="dark"] [data-navlink]:hover {
-  color: #ffffff !important;
-  text-shadow: 0 0 14px rgba(255, 255, 255, 0.7);
+.motion .reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 600ms ease, transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms);
 }
-[data-theme="light"] [data-navlink]:hover {
-  color: #0a0a0a !important;
-  text-shadow: 0 0 12px rgba(0, 0, 0, 0.28);
+/* Media uncovers from the bottom edge instead of fading. */
+.motion .reveal-media {
+  clip-path: inset(14% 0 0 0 round var(--r-media));
+  opacity: 0;
 }
-
-/* ---- Glint sweep (glass buttons only) -------------------------------- */
-/* The overlay span is parked off-canvas at rest; hovering the button sweeps
-   a single diagonal white streak across it once. */
-.dc-glass-btn:hover .dc-glint {
-  animation: glint 1.1s ease;
-}
-
-/* ---- Solid accent buttons: lift + glow on hover ---------------------- */
-.dc-solid-btn {
-  transition: transform 0.28s ease, box-shadow 0.28s ease;
-}
-.dc-solid-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.16);
+.motion .reveal-media.is-in {
+  clip-path: inset(0 0 0 0 round var(--r-media));
+  opacity: 1;
+  transition: clip-path 700ms var(--ease-out), opacity 350ms ease;
+  transition-delay: calc(var(--i, 0) * 60ms);
 }
 
-/* ---- Mobile: collapse nav links into a hamburger --------------------- */
-@media (max-width: 780px) {
-  [data-nav-links] {
-    display: none !important;
-  }
-  [data-nav-burger] {
-    display: flex !important;
-  }
+/* ---- Helpers ----------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: #fff;
+  font-weight: 600;
+  transform: translateY(-80px);
+}
+.skip-link:focus {
+  transform: none;
+}
+/* Off-screen loops pause (set by useOnScreen). */
+[data-live="false"],
+[data-live="false"] * {
+  animation-play-state: paused !important;
 }
 
-/* ---- Anchor offset so sections clear the sticky nav ------------------ */
-#about,
-#skills,
-#projects,
-#faith,
-#contact {
-  scroll-margin-top: 88px;
+/* ---- Theme change: the new theme opens as a circle from the switch ------ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-/* ---- Respect reduced-motion preferences ------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -128,5 +318,6 @@ a:hover {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
   }
 }
