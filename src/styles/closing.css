@@ -1,0 +1,354 @@
+/* Faith, contact, footer and the 404 page. */
+
+/* ---- Faith: dawn -------------------------------------------------------- */
+/* --dawn runs 0 to 1 with the scroll. It defaults to the finished state, so
+   the section is complete without JS or with reduced motion. Warm gold lives
+   here and nowhere else. */
+[data-theme="dark"] .faith {
+  --gold: 255, 196, 122;
+  --gold-k: 1;
+}
+[data-theme="light"] .faith {
+  --gold: 240, 168, 46;
+  --gold-k: 1.55;
+}
+.faith {
+  --dawn: 1;
+  --top: clamp(232px, 40svh, 440px);
+  /* Height of the crossbar: the words sit just below it. */
+  --cross: calc(var(--top) - clamp(72px, 9vw, 124px));
+  position: relative;
+  padding: var(--top) 0 clamp(150px, 24svh, 280px);
+  text-align: center;
+  scroll-margin-top: 0;
+}
+.faith-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.faith-light i {
+  position: absolute;
+  display: block;
+}
+
+/* Two beams, each a soft bell across and faded away at both ends. */
+.faith-upright,
+.faith-arms {
+  --a0: rgba(var(--gold), 0);
+  --a1: rgba(var(--gold), calc(0.018 * var(--gold-k)));
+  --a2: rgba(var(--gold), calc(0.055 * var(--gold-k)));
+  --a3: rgba(var(--gold), calc(0.12 * var(--gold-k)));
+  --a4: rgba(var(--gold), calc(0.2 * var(--gold-k)));
+}
+.faith-upright {
+  --w: clamp(210px, 24vw, 340px);
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  background: linear-gradient(90deg, var(--a0) 2%, var(--a1) 22%, var(--a2) 36%,
+    var(--a3) 45%, var(--a4) 50%, var(--a3) 55%, var(--a2) 64%, var(--a1) 78%,
+    var(--a0) 98%);
+  -webkit-mask-image: linear-gradient(transparent, #000 27%, #000 46%,
+    rgba(0, 0, 0, 0.4) 74%, transparent 97%);
+  mask-image: linear-gradient(transparent, #000 27%, #000 46%,
+    rgba(0, 0, 0, 0.4) 74%, transparent 97%);
+  transform-origin: 50% 100%;
+  transform: scaleY(calc(0.6 + 0.4 * var(--dawn)));
+  opacity: calc(var(--dawn) * 1.5);
+}
+.faith-arms {
+  --h: clamp(130px, 15vw, 220px);
+  --w: min(100%, 940px);
+  top: calc(var(--cross) - var(--h) / 2);
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  height: var(--h);
+  background: linear-gradient(var(--a0) 2%, var(--a1) 22%, var(--a2) 36%,
+    var(--a3) 45%, var(--a4) 50%, var(--a3) 55%, var(--a2) 64%, var(--a1) 78%,
+    var(--a0) 98%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 2%,
+    rgba(0, 0, 0, 0.45) 22%, #000 42%, #000 58%, rgba(0, 0, 0, 0.45) 78%,
+    transparent 98%);
+  mask-image: linear-gradient(90deg, transparent 2%, rgba(0, 0, 0, 0.45) 22%,
+    #000 42%, #000 58%, rgba(0, 0, 0, 0.45) 78%, transparent 98%);
+  transform: scaleX(calc(0.35 + 0.65 * var(--dawn)));
+  opacity: calc((var(--dawn) - 0.2) * 1.6);
+}
+/* Where the beams cross. */
+.faith-heart {
+  --s: min(100%, 560px);
+  top: var(--cross);
+  left: calc(50% - var(--s) / 2);
+  width: var(--s);
+  aspect-ratio: 1;
+  margin-top: calc(var(--s) / -2);
+  background: radial-gradient(closest-side,
+    rgba(var(--gold), calc(0.2 * var(--gold-k))),
+    rgba(var(--gold), calc(0.075 * var(--gold-k))) 36%,
+    rgba(var(--gold), calc(0.02 * var(--gold-k))) 66%,
+    rgba(var(--gold), 0));
+  transform: scale(calc(0.6 + 0.4 * var(--dawn)));
+  opacity: calc((var(--dawn) - 0.1) * 1.2);
+}
+@media (max-width: 599px) {
+  .faith-heart {
+    --s: 100vw;
+  }
+}
+/* First light, low and wide, lifting as the section arrives. */
+.faith-horizon {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70%;
+  background: radial-gradient(50% 50%,
+    rgba(var(--gold), calc(0.075 * var(--gold-k))),
+    rgba(var(--gold), calc(0.03 * var(--gold-k))) 55%,
+    rgba(var(--gold), 0));
+  transform: translateY(calc((1 - var(--dawn)) * 22%));
+  opacity: calc(var(--dawn) * 1.8);
+}
+
+.faith-words {
+  position: relative;
+}
+.faith-verse {
+  max-width: 17em;
+  margin-inline: auto;
+  font-size: clamp(28px, 4.6vw, 60px);
+  font-weight: 520;
+  font-stretch: 106%;
+  letter-spacing: -0.022em;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+/* Word by word, in reading order; all fully lit by --dawn 0.9. */
+.faith-verse span {
+  opacity: clamp(0.14,
+    calc(0.14 + (var(--dawn) - 0.18 - var(--i) * 0.033) * 5.4), 1);
+}
+.faith-cite {
+  display: block;
+  margin-top: clamp(28px, 3.4vw, 44px);
+  font-style: normal;
+  font-size: clamp(15px, 1.3vw, 18px);
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  opacity: calc((var(--dawn) - 0.76) * 6);
+}
+
+/* Big screens: the whole composition grows with the room it has, in step
+   with the type scale in global.css. */
+@media (min-width: 1700px) and (min-height: 900px) {
+  .faith {
+    --top: clamp(360px, 40svh, 36vw);
+    padding-bottom: min(26svh, 18vw);
+  }
+  .faith-verse {
+    font-size: clamp(60px, 3.2vw, 112px);
+  }
+  .faith-cite {
+    font-size: clamp(18px, 0.95vw, 28px);
+  }
+  .faith-arms {
+    --w: min(100%, 54vw);
+    --h: 11vw;
+  }
+  .faith-upright {
+    --w: 18vw;
+  }
+  .faith-heart {
+    --s: 32vw;
+  }
+}
+/* Phones on their side: keep the cross and the whole verse in one view. */
+@media (max-height: 520px) {
+  .faith {
+    --top: 156px;
+    --cross: 100px;
+    padding-bottom: 96px;
+  }
+}
+
+/* ---- Contact: still ----------------------------------------------------- */
+.contact {
+  padding-bottom: clamp(72px, 9vw, 128px);
+}
+.contact-title {
+  max-width: 11em;
+}
+.contact-line {
+  margin-top: clamp(16px, 2vw, 24px);
+}
+.contact-email {
+  margin-top: clamp(48px, 8vw, 112px);
+  /* The address is sized from this box so it always fits on one line. */
+  container-type: inline-size;
+}
+.contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(8px, 2vw, 28px);
+}
+.contact-address {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: clamp(20px, 6.6vw, 80px);
+  font-size: min(clamp(108px, 5.6vw, 176px), calc((100cqi - 90px) / 9.4));
+  line-height: 1.25;
+  padding-block: max(0px, (44px - 1.25em) / 2);
+  background: linear-gradient(var(--line-strong), var(--line-strong)) 0 100% /
+    100% 2px no-repeat;
+  transition: color 200ms ease;
+}
+.contact-copy {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 5vw, 60px);
+  height: clamp(44px, 5vw, 60px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease,
+    color 200ms ease;
+}
+.contact-copy:active {
+  transform: scale(0.95);
+}
+.contact-copy[data-copied="true"] {
+  color: var(--accent);
+}
+.contact-status {
+  min-height: 1.65em;
+  margin-top: 10px;
+  font-size: 0.88em;
+  color: var(--muted);
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px clamp(28px, 4vw, 56px);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+@media (max-width: 479px) {
+  .contact-links {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 56px;
+  }
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  font-size: 0.88em;
+  color: var(--muted);
+}
+.site-footer-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 16px clamp(24px, 4vw, 56px);
+  padding-block: 28px calc(32px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+.site-footer-faith {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--text);
+}
+.site-footer-faith svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.site-footer-top {
+  justify-self: end;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.site-footer-top svg {
+  transform: rotate(180deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .contact-address:hover {
+    color: var(--accent);
+  }
+  .contact-copy:hover {
+    background: var(--line);
+  }
+  .site-footer-top:hover svg {
+    transform: rotate(180deg) translateY(3px);
+  }
+}
+@media (max-width: 899px) {
+  .site-footer-row {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .site-footer-top {
+    justify-self: start;
+  }
+}
+
+/* ---- 404 ---------------------------------------------------------------- */
+.notfound {
+  display: flex;
+  align-items: center;
+  /* The sticky nav sits in the flow above: 14px margin plus its height. */
+  min-height: calc(100vh - var(--nav-h) - 14px);
+  min-height: calc(100svh - var(--nav-h) - 14px);
+  padding-block: 32px 48px;
+}
+.notfound-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+}
+.notfound-copy {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+}
+.notfound-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.notfound-art {
+  height: min(70svh, max(620px, 36vw));
+}
+@media (max-height: 520px) {
+  .notfound {
+    padding-block: 16px 24px;
+  }
+  .notfound-copy {
+    gap: 14px;
+  }
+}
+@media (max-width: 759px) {
+  .notfound-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .notfound-art {
+    order: -1;
+    height: clamp(180px, 36svh, 380px);
+  }
+}
