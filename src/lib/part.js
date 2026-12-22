@@ -82,10 +82,11 @@ export function readPartColors(el) {
  * @param {number} w,h   CSS pixels
  * @param {number} stage 0 to 3
  * @param {object} c     colours from readPartColors
- * @param {object} opts  turn: extra gear rotation; labels: draw text; scale
+ * @param {object} opts  turn: extra gear rotation; labels: draw text; scale;
+ *   page: at stage 0, sketch the web page the element belongs to
  */
 export function drawPart(ctx, w, h, stage, c, opts = {}) {
-  const { turn = 0, labels = true, scale = 1 } = opts;
+  const { turn = 0, labels = true, scale = 1, page = false } = opts;
   const s = clamp(stage, 0, 3);
   const unit = Math.min(w, h) * scale * keyed([0.31, 0.265, 0.33, 0.31], s);
   const gearness = smooth((s - 2.1) / 0.8);
@@ -266,6 +267,29 @@ export function drawPart(ctx, w, h, stage, c, opts = {}) {
   line(c.accent, mix(1.2, 2, gearness), Math.max(gearness, graph * 0.28, (1 - solid) * 0.5));
 
   // ---- Stage 0: selection box ---------------------------------------------
+  if (web > 0 && page) {
+    const at = (x, y) => [cx + x * unit, cy + y * unit];
+    const bar = (x, y, length) => {
+      ctx.moveTo(...at(x, y));
+      ctx.lineTo(...at(x + length, y));
+    };
+    ctx.beginPath();
+    ctx.roundRect?.(...at(-2.25, -1.62), 4.5 * unit, 3.24 * unit, 0.1 * unit);
+    bar(-2.25, -1.32, 4.5);
+    line(c.text, 1, web * 0.3);
+    ctx.beginPath();
+    bar(-2.07, -1.47, 0.5);
+    [1.2, 1.52, 1.84].forEach((x) => bar(x, -1.47, 0.2));
+    line(c.text, 0.05 * unit, web * 0.34);
+    ctx.beginPath();
+    [0.98, 0.82, 0.94, 0.56].forEach((length, i) => bar(-2.03, -0.3 + i * 0.2, length));
+    [0.9, 0.98, 0.7].forEach((length, i) => bar(1.05, -0.3 + i * 0.2, length));
+    line(c.text, 0.05 * unit, web * 0.2);
+    ctx.beginPath();
+    bar(-2.0, -0.62, 0.7);
+    bar(1.08, -0.62, 0.6);
+    line(c.accent, 0.1 * unit, web * 0.8);
+  }
   if (web > 0) {
     const o = SIDE * unit;
     ctx.beginPath();

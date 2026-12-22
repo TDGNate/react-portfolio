@@ -10,7 +10,7 @@ import { drawPart, readPartColors } from "../lib/part";
  *   ref.current.draw(stage, turn)                        scroll-driven scene
  */
 const PartCanvas = React.forwardRef(function PartCanvas(
-  { stage = 0, turn = 0, scale = 1, labels = true, label, className = "" },
+  { stage = 0, turn = 0, scale = 1, labels = true, page = false, label, className = "" },
   ref
 ) {
   const canvas = useRef(null);
@@ -23,8 +23,8 @@ const PartCanvas = React.forwardRef(function PartCanvas(
     const ctx = canvas.current.getContext("2d");
     const dpr = canvas.current.width / w;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawPart(ctx, w, h, s, colors, { turn: t, scale, labels });
-  }, [scale, labels]);
+    drawPart(ctx, w, h, s, colors, { turn: t, scale, labels, page });
+  }, [scale, labels, page]);
 
   useImperativeHandle(
     ref,
