@@ -7,7 +7,10 @@ const getObserver = () => {
     observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
+          // Anything already scrolled past counts as seen, so a fast jump
+          // never leaves a gap behind.
+          const passed = entry.boundingClientRect.bottom < 0;
+          if (!entry.isIntersecting && !passed) return;
           entry.target.classList.add("is-in");
           observer.unobserve(entry.target);
         });

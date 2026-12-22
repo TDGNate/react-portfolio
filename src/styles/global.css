@@ -301,9 +301,11 @@ main:focus {
   color: #fff;
   font-weight: 600;
   transform: translateY(-80px);
+  opacity: 0;
 }
 .skip-link:focus {
   transform: none;
+  opacity: 1;
 }
 /* Off-screen loops pause (set by useOnScreen). */
 [data-live="false"],
