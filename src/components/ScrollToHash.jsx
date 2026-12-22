@@ -2,13 +2,31 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { prefersReducedMotion } from "../hooks/motion";
 
+const STORE = "nate-scroll";
 const positions = new Map();
+// After a refresh, pick up where the visitor was.
+try {
+  const [entry] = performance.getEntriesByType("navigation");
+  if (["reload", "back_forward"].includes(entry?.type)) {
+    JSON.parse(sessionStorage.getItem(STORE) || "[]").forEach(([k, y]) =>
+      positions.set(k, y)
+    );
+  }
+} catch (e) {}
+
+const targetOf = (hash) => {
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch (e) {
+    return null; // a malformed address
+  }
+};
 
 /**
  * Scroll behaviour for client-side navigation:
- *   back/forward   return to where that entry was left
- *   #hash          go to the section, smoothly when already on the page
- *   new page       start at the top and move focus to <main>
+ *   back, forward, refresh   return to where that entry was left
+ *   #hash                    go to the section, smoothly when already on the page
+ *   new page                 start at the top and move focus to <main>
  */
 export default function ScrollToHash() {
   const { pathname, hash, key } = useLocation();
@@ -19,6 +37,13 @@ export default function ScrollToHash() {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
+    const store = () => {
+      try {
+        sessionStorage.setItem(STORE, JSON.stringify([...positions]));
+      } catch (e) {}
+    };
+    window.addEventListener("pagehide", store);
+    return () => window.removeEventListener("pagehide", store);
   }, []);
 
   // Remember this entry's position until it is left.
@@ -40,7 +65,7 @@ export default function ScrollToHash() {
     const behavior = samePage && !prefersReducedMotion() ? "smooth" : "instant";
     if (hash) {
       const go = () => {
-        const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+        const el = targetOf(hash);
         if (el) el.scrollIntoView({ behavior, block: "start" });
       };
       const raf = requestAnimationFrame(go);
