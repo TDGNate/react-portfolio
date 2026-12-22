@@ -22,6 +22,9 @@
   border-radius: 999px;
 }
 .nav-logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 660;
   font-stretch: 114%;
   font-size: 18px;
