@@ -14,11 +14,11 @@
 }
 .faith {
   --dawn: 1;
-  --top: clamp(232px, 40svh, 440px);
+  --top: clamp(232px, 40 * var(--svh), 440px);
   /* Height of the crossbar: the words sit just below it. */
   --cross: calc(var(--top) - clamp(72px, 9vw, 124px));
   position: relative;
-  padding: var(--top) 0 clamp(150px, 24svh, 280px);
+  padding: var(--top) 0 clamp(150px, 24 * var(--svh), 280px);
   text-align: center;
   scroll-margin-top: 0;
 }
@@ -143,8 +143,8 @@
    with the type scale in global.css. */
 @media (min-width: 1700px) and (min-height: 900px) {
   .faith {
-    --top: clamp(360px, 40svh, 36vw);
-    padding-bottom: min(26svh, 18vw);
+    --top: clamp(360px, 40 * var(--svh), 36vw);
+    padding-bottom: min(26 * var(--svh), 18vw);
   }
   .faith-verse {
     font-size: clamp(60px, 3.2vw, 112px);
@@ -324,7 +324,7 @@
   align-items: center;
   /* The sticky nav sits in the flow above: 14px margin plus its height. */
   min-height: calc(100vh - var(--nav-h) - 14px);
-  min-height: calc(100svh - var(--nav-h) - 14px);
+  min-height: calc(100 * var(--svh) - var(--nav-h) - 14px);
   padding-block: 32px 48px;
 }
 .notfound-grid {
@@ -345,7 +345,7 @@
   margin-top: 8px;
 }
 .notfound-art {
-  height: min(70svh, max(620px, 36vw));
+  height: min(70 * var(--svh), max(620px, 36vw));
 }
 @media (max-height: 520px) {
   .notfound {
@@ -362,7 +362,7 @@
   }
   .notfound-art {
     order: -1;
-    height: clamp(180px, 36svh, 380px);
+    height: clamp(180px, 36 * var(--svh), 380px);
   }
 }
 /* Phones on their side: art beside the message, so both are seen at once. */
@@ -372,6 +372,6 @@
   }
   .notfound-art {
     order: 0;
-    height: min(70svh, 260px);
+    height: min(70 * var(--svh), 260px);
   }
 }

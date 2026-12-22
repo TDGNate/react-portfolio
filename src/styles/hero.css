@@ -41,13 +41,13 @@
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
   gap: clamp(32px, 7vw, 112px);
   align-items: center;
-  min-height: min(1240px * var(--big), calc(100svh - var(--nav-h) - 14px));
+  min-height: min(1240px * var(--big), calc(100 * var(--svh) - var(--nav-h) - 14px));
   padding-block: 56px 72px;
 }
 .hero-title {
   margin-bottom: 26px;
   /* Also bound by height, so the buttons stay above the fold on short laptops. */
-  font-size: clamp(40px, min(6.2vw, 9.4svh), 128px);
+  font-size: clamp(40px, min(6.2vw, 9.4 * var(--svh)), 128px);
 }
 .hero-word {
   display: inline-block;
@@ -191,7 +191,7 @@
   }
   .hero-title {
     margin-bottom: 16px;
-    font-size: clamp(38px, min(6.2vw, 9.2svh), 84px);
+    font-size: clamp(38px, min(6.2vw, 9.2 * var(--svh)), 84px);
   }
   .hero-role {
     margin-bottom: 8px;
@@ -200,7 +200,7 @@
     margin-bottom: 22px;
   }
   .hero-figure {
-    width: min(84%, 50svh);
+    width: min(84%, 50 * var(--svh));
   }
 }
 

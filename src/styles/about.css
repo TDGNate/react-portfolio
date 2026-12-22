@@ -23,7 +23,7 @@
   grid-row: 1;
   position: sticky;
   top: calc(var(--nav-h) + 28px);
-  height: min(82svh, 1100px * var(--big));
+  height: min(82 * var(--svh), 1100px * var(--big));
   align-self: start;
 }
 .part-canvas {
@@ -34,14 +34,14 @@
   grid-column: 1;
   grid-row: 1;
   /* Keeps the finished gears pinned a little longer, turning. */
-  margin-bottom: 26svh;
+  margin-bottom: calc(26 * var(--svh));
 }
 .journey-steps li {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 14px;
-  min-height: min(82svh, 1100px * var(--big));
+  min-height: min(82 * var(--svh), 1100px * var(--big));
 }
 /* The chapter being read is lit; the others step back but stay readable. */
 .journey-steps li > * {
@@ -70,7 +70,7 @@
   .journey-stage {
     z-index: 1;
     top: 0;
-    height: 50svh;
+    height: calc(50 * var(--svh));
     margin-inline: calc(var(--gutter) * -1);
     padding-top: calc(var(--nav-h) + 14px);
     background: linear-gradient(var(--bg) 92%, transparent);
@@ -79,8 +79,8 @@
     margin-bottom: 0;
   }
   .journey-steps li {
-    min-height: 52svh;
+    min-height: calc(52 * var(--svh));
     justify-content: flex-start;
-    padding-top: 3svh;
+    padding-top: calc(3 * var(--svh));
   }
 }

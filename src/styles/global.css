@@ -151,6 +151,12 @@ main:focus {
   min-height: 100svh;
   overflow-x: clip;
 }
+@supports not (overflow: clip) {
+  /* Safari 15. On body this passes to the viewport, so sticky still works. */
+  body {
+    overflow-x: hidden;
+  }
+}
 
 /* ---- Layout and type --------------------------------------------------- */
 .wrap {
