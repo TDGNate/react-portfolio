@@ -139,6 +139,20 @@
     padding: 0 13px;
   }
 }
+/* Folded phones. */
+@media (max-width: 319px) {
+  .nav-bar {
+    gap: 2px;
+    padding: 0 4px 0 14px;
+  }
+  .nav-logo {
+    font-size: 16px;
+  }
+  .nav-tools .btn {
+    padding: 0 11px;
+    font-size: 13.5px;
+  }
+}
 
 @media (max-width: 800px) {
   .nav-links {
