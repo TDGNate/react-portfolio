@@ -348,6 +348,7 @@ section[tabindex="-1"]:focus {
   .motion .reveal-media {
     opacity: 1;
     transform: none;
+    transition: none !important;
   }
   html[data-theme] {
     color-scheme: light;
@@ -360,6 +361,7 @@ section[tabindex="-1"]:focus {
     --text: #1b1526;
     --muted: #5d546c;
     --accent: #6434d8;
+    --nav-bg: #ffffff;
   }
   html .nav,
   html .skill-used,
