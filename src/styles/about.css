@@ -1,0 +1,84 @@
+.about {
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+.about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: end;
+}
+.about-text {
+  display: grid;
+  gap: 16px;
+}
+
+.journey {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 4vw, 64px);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+.journey-stage {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: calc(var(--nav-h) + 28px);
+  height: min(82svh, 760px);
+  align-self: start;
+}
+.part-canvas {
+  width: 100%;
+  height: 100%;
+}
+.journey-steps {
+  grid-column: 1;
+  grid-row: 1;
+  /* Keeps the finished gears pinned a little longer, turning. */
+  margin-bottom: 26svh;
+}
+.journey-steps li {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-height: min(82svh, 760px);
+  transition: opacity 320ms ease;
+}
+.motion .journey-steps li {
+  opacity: 0.28;
+}
+.motion .journey-steps li[data-on="true"] {
+  opacity: 1;
+}
+.journey-steps .h3 {
+  font-size: clamp(28px, 3.4vw, 46px);
+}
+.journey-steps .lede {
+  max-width: 26em;
+}
+
+@media (max-width: 860px) {
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .journey {
+    display: block;
+  }
+  /* The drawing stays pinned above while the text passes beneath it. */
+  .journey-stage {
+    z-index: 1;
+    top: 0;
+    height: 50svh;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-top: calc(var(--nav-h) + 14px);
+    background: linear-gradient(var(--bg) 92%, transparent);
+  }
+  .journey-steps {
+    margin-bottom: 0;
+  }
+  .journey-steps li {
+    min-height: 52svh;
+    justify-content: flex-start;
+    padding-top: 3svh;
+  }
+}
