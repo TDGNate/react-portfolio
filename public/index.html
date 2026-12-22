@@ -11,13 +11,58 @@
 		/>
 		<link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-		<!-- Fonts: Space Grotesk (headings) + Inter (body) -->
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap"
-			rel="stylesheet"
+			rel="preload"
+			href="%PUBLIC_URL%/fonts/natemci-sans.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
 		/>
+		<style>
+			@font-face {
+				font-family: "Natemci Sans";
+				src: url("%PUBLIC_URL%/fonts/natemci-sans.woff2") format("woff2");
+				font-weight: 400 700;
+				font-stretch: 100% 118%;
+				font-display: swap;
+			}
+			/* Matches the webfont's width so text does not jump when it loads. */
+			@font-face {
+				font-family: "Natemci Fallback";
+				src: local("Arial"), local("Helvetica Neue"), local("Roboto");
+				size-adjust: 105%;
+				ascent-override: 95%;
+				descent-override: 24%;
+			}
+			html[data-theme="dark"] {
+				background: #0b0810;
+			}
+			html[data-theme="light"] {
+				background: #f8f7fb;
+			}
+		</style>
+
+		<!-- Before first paint: pick the theme (?theme, saved, then system) and
+		     allow entrance motion unless the visitor asked for less. -->
+		<script>
+			(function (d) {
+				var t;
+				try {
+					t = new URLSearchParams(location.search).get("theme");
+					if (t !== "light" && t !== "dark") t = localStorage.getItem("nate-theme");
+				} catch (e) {}
+				if (t !== "light" && t !== "dark")
+					t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+				d.setAttribute("data-theme", t);
+				document.querySelector('meta[name="theme-color"]').content =
+					t === "dark" ? "#0b0810" : "#f8f7fb";
+				if (
+					window.IntersectionObserver &&
+					!matchMedia("(prefers-reduced-motion: reduce)").matches
+				)
+					d.classList.add("motion");
+			})(document.documentElement);
+		</script>
 
 		<!-- Single Page Apps for GitHub Pages: restore the real path after the
 		     404.html redirect, so deep links / refreshes on /projects work. -->
