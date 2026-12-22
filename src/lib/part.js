@@ -28,8 +28,13 @@ const near = (s, n, reach = 0.42) => smooth(1 - Math.abs(s - n) / reach);
 
 // Solid colour for a violet face, darkened by `shade`. Mixed here rather than
 // layered so neighbouring facets join without seams.
-const face = (shade) =>
-  `rgb(${[139, 92, 246].map((v, i) => Math.round(mix(v, [8, 4, 15][i], shade)))})`;
+// `fade` blends the result into the page colour `paper` instead of using alpha,
+// for the same reason.
+const face = (shade, fade = 0, paper = [0, 0, 0]) =>
+  `rgb(${[139, 92, 246].map((v, i) =>
+    Math.round(mix(mix(v, [8, 4, 15][i], shade), paper[i], fade))
+  )})`;
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 
 const OUTLINE = gearProfile(TEETH, PITCH).map(({ a, r }) => ({
   cos: Math.cos(a),
@@ -216,12 +221,21 @@ export function drawPart(ctx, w, h, stage, c, opts = {}) {
     // Neighbouring facets that face the same way become one wall, so a flat
     // side is a single shape with no strips to show through.
     const walls = [];
+    const paper = rgb(c.bg);
     const same = (a, b) => a && Math.abs(a.nx - b.nx) < 0.004;
-    for (let i = 0; i < pts.length; i++) {
-      const j = (i + 1) % pts.length;
+    // Corners of the square hold several outline points in one place.
+    const corners = pts
+      .map((_, i) => i)
+      .filter((i) => {
+        const next = pts[(i + 1) % pts.length];
+        return Math.hypot(next[0] - pts[i][0], next[1] - pts[i][1]) > 1e-6;
+      });
+    for (let k = 0; k < corners.length; k++) {
+      const i = corners[k];
+      const j = corners[(k + 1) % corners.length];
       const ex = pts[j][0] - pts[i][0];
       const ey = pts[j][1] - pts[i][1];
-      const len = Math.hypot(ex, ey) || 1;
+      const len = Math.hypot(ex, ey);
       const nx = (ey * cz + ex * sz) / len; // outward normal, after spin
       const ny = (ey * sz - ex * cz) / len;
       if (ny <= 0.001) continue;
@@ -241,9 +255,9 @@ export function drawPart(ctx, w, h, stage, c, opts = {}) {
     walls.forEach(({ run, nx }) => {
       ctx.beginPath();
       trace([...run.map((k) => top[k]), ...run.map((k) => base[k]).reverse()]);
-      const color = face(0.45 - nx * 0.16);
-      fill(color, solid);
-      if (solid > 0.98) line(color, 0.8); // closes hairlines between facets
+      const color = face(0.45 - nx * 0.16, 1 - solid, paper);
+      fill(color);
+      line(color, 0.8); // closes hairlines between facets
     });
   }
 
