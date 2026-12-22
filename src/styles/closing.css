@@ -279,6 +279,9 @@
   gap: 16px;
   color: var(--text);
 }
+.site-footer-faith span {
+  text-wrap: balance;
+}
 .site-footer-faith svg {
   flex: none;
   fill: none;
