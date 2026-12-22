@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/static/css/main.8295c2d9.css",
+    "main.css": "/static/css/main.047154e4.css",
     "main.js": "/static/js/main.30338155.js",
     "static/media/pop.mp4": "/static/media/pop.073146c2448a460ac8ef.mp4",
     "static/media/platello.mp4": "/static/media/platello.cfb9f33f56f28347bd3b.mp4",
@@ -29,11 +29,11 @@
     "static/media/techblog.webp": "/static/media/techblog.ad547c95563c16e04b27.webp",
     "static/media/note-taker.webp": "/static/media/note-taker.50c863153c911dd66b15.webp",
     "index.html": "/index.html",
-    "main.8295c2d9.css.map": "/static/css/main.8295c2d9.css.map",
+    "main.047154e4.css.map": "/static/css/main.047154e4.css.map",
     "main.30338155.js.map": "/static/js/main.30338155.js.map"
   },
   "entrypoints": [
-    "static/css/main.8295c2d9.css",
+    "static/css/main.047154e4.css",
     "static/js/main.30338155.js"
   ]
 }
