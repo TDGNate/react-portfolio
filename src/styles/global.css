@@ -4,6 +4,7 @@
 
 :root {
   --svh: 1vh; /* 1% of the visible height; svh where supported, see below */
+  --sp: 1; /* multiplies fixed gaps so they grow with the type */
   --big: 1; /* raises every size cap on 4K-class screens, see below */
   --font: "Natemci Sans", "Natemci Fallback", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -13,7 +14,7 @@
      screens are filled rather than framed by empty margins. */
   --wrap: clamp(1240px, 70vw, calc(1840px * var(--big)));
   --nav-h: calc(58px * var(--big));
-  --r-media: 18px;
+  --r-media: calc(18px * var(--sp));
   --r-small: 12px;
 
   --violet: #8b5cf6;
@@ -78,8 +79,14 @@ html {
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
+@media (min-width: 2200px) {
+  :root {
+    --sp: 1.35;
+  }
+}
 @media (min-width: 3000px) and (min-height: 1700px) {
   :root {
+    --sp: 1.85;
     --big: 1.38;
   }
 }
@@ -206,7 +213,7 @@ section[tabindex="-1"]:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: calc(9px * var(--sp));
   min-height: 48px;
   padding: 0 24px;
   border: 0;
@@ -243,7 +250,7 @@ section[tabindex="-1"]:focus {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8px * var(--sp));
   min-height: 44px;
   font-weight: 600;
   background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.75em) /
@@ -275,6 +282,11 @@ section[tabindex="-1"]:focus {
     min-height: calc(60px * var(--big));
     padding: 0 calc(32px * var(--big));
     font-size: calc(19px * var(--big));
+  }
+  .btn:not(.btn-small) svg,
+  .text-link svg {
+    width: 0.95em;
+    height: 0.95em;
   }
 }
 

@@ -40,14 +40,14 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
-  gap: clamp(32px, 7vw, 112px);
+  gap: clamp(32px, 7vw, calc(112px * var(--sp)));
   align-items: center;
   /* Fills the screen on any landscape monitor; capped on tall portrait ones. */
   min-height: min(max(1240px, 56vw), calc(100 * var(--svh) - var(--nav-h) - 14px));
-  padding-block: 56px 72px;
+  padding-block: calc(56px * var(--sp)) calc(72px * var(--sp));
 }
 .hero-title {
-  margin-bottom: 26px;
+  margin-bottom: calc(26px * var(--sp));
   /* Also bound by height, so the buttons stay above the fold on short laptops. */
   font-size: clamp(40px, min(6.2vw, 9.4 * var(--svh)), 128px * var(--big));
 }
@@ -63,7 +63,7 @@
   display: inline-block;
 }
 .hero-role {
-  margin-bottom: 14px;
+  margin-bottom: calc(14px * var(--sp));
   font-size: clamp(18px, 1.6vw, clamp(21px, 1.1vw, calc(29px * var(--big))));
   font-weight: 600;
   line-height: 1.4;
@@ -72,12 +72,12 @@
 }
 .hero-body {
   max-width: 33em;
-  margin-bottom: 34px;
+  margin-bottom: calc(34px * var(--sp));
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: calc(12px * var(--sp));
 }
 
 .hero-figure {

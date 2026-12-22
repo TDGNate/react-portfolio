@@ -6,8 +6,8 @@
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px 32px;
-  margin-bottom: clamp(40px, 5vw, 72px);
+  gap: calc(12px * var(--sp)) calc(32px * var(--sp));
+  margin-bottom: clamp(40px, 5vw, calc(72px * var(--sp)));
 }
 .work-head h2 {
   max-width: 11em;
@@ -28,7 +28,7 @@
 .mk-under {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  column-gap: clamp(24px, 4vw, 64px);
+  column-gap: clamp(24px, 4vw, calc(64px * var(--sp)));
   align-items: start;
 }
 .mk-phones {
@@ -73,8 +73,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 16px;
-  padding-top: clamp(32px, 4.4vw, 60px);
+  gap: calc(16px * var(--sp));
+  padding-top: clamp(32px, 4.4vw, calc(60px * var(--sp)));
 }
 .mk-title {
   font-size: clamp(42px, 7vw, clamp(96px, 5.2vw, calc(140px * var(--big))));
@@ -84,7 +84,7 @@
   max-width: 25em;
 }
 .mk-text .btn {
-  margin-top: 10px;
+  margin-top: calc(10px * var(--sp));
 }
 
 /* ---- The pair: media bottoms and text tops line up ---------------------- */
@@ -92,14 +92,14 @@
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   grid-template-rows: auto auto;
-  column-gap: clamp(24px, 4vw, 64px);
-  margin-top: clamp(96px, 11vw, 168px);
+  column-gap: clamp(24px, 4vw, calc(64px * var(--sp)));
+  margin-top: clamp(96px, 11vw, calc(168px * var(--sp)));
 }
 .work-pair article {
   display: grid;
   grid-row: span 2;
   grid-template-rows: subgrid;
-  row-gap: 22px;
+  row-gap: calc(22px * var(--sp));
 }
 .work-media {
   align-self: end;
@@ -126,7 +126,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: calc(10px * var(--sp));
 }
 .work-text p {
   max-width: 32em;
@@ -172,14 +172,14 @@
 /* ---- Skills ------------------------------------------------------------- */
 .skills h2 {
   max-width: 11em;
-  margin-bottom: clamp(40px, 5vw, 72px);
+  margin-bottom: clamp(40px, 5vw, calc(72px * var(--sp)));
 }
 .skill-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-  column-gap: clamp(24px, 4vw, 64px);
+  column-gap: clamp(24px, 4vw, calc(64px * var(--sp)));
   align-items: baseline;
-  padding-block: clamp(28px, 4vw, 52px);
+  padding-block: clamp(28px, 4vw, calc(52px * var(--sp)));
   border-top: 1px solid var(--line);
 }
 .skill-row h3 {
@@ -190,8 +190,8 @@
 .skill-row ul {
   display: flex;
   flex-wrap: wrap;
-  column-gap: clamp(22px, 3.4vw, 48px);
-  row-gap: 6px;
+  column-gap: clamp(22px, 3.4vw, calc(48px * var(--sp)));
+  row-gap: calc(6px * var(--sp));
   align-items: baseline;
 }
 .skill-row li {

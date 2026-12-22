@@ -8,9 +8,9 @@
 .pj-head {
   display: grid;
   grid-template-columns: minmax(0, 2.9fr) minmax(0, 1fr);
-  gap: clamp(20px, 4vw, 64px);
+  gap: clamp(20px, 4vw, calc(64px * var(--sp)));
   align-items: end;
-  padding-top: clamp(48px, 7vw, 112px);
+  padding-top: clamp(48px, 7vw, calc(112px * var(--sp)));
   padding-bottom: clamp(36px, 4.6vw, 72px);
 }
 .pj-h1 {
@@ -37,18 +37,18 @@
 .pj-flag-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(24px, 5vw, 80px);
+  gap: clamp(24px, 5vw, calc(80px * var(--sp)));
   align-items: start;
 }
 .pj-flag-copy {
-  padding-top: clamp(32px, 4vw, 64px);
+  padding-top: clamp(32px, 4vw, calc(64px * var(--sp)));
 }
 .pj-flag-title {
   font-size: clamp(40px, 6vw, clamp(88px, 4.7vw, calc(136px * var(--big))));
 }
 .pj-flag-tagline {
   max-width: 22em;
-  margin-top: 18px;
+  margin-top: calc(18px * var(--sp));
   font-size: clamp(19px, 1.9vw, clamp(26px, 1.4vw, calc(36px * var(--big))));
   font-weight: 600;
   line-height: 1.35;
@@ -57,14 +57,14 @@
 }
 .pj-flag-copy .lede {
   max-width: 31em;
-  margin-top: 18px;
+  margin-top: calc(18px * var(--sp));
 }
 .pj-flag-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 22px;
-  margin-top: 30px;
+  gap: calc(12px * var(--sp)) calc(22px * var(--sp));
+  margin-top: calc(30px * var(--sp));
 }
 .pj-private {
   font-size: clamp(15px, 0.8vw, calc(20px * var(--big)));
@@ -75,7 +75,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1.6vw, 24px);
+  gap: clamp(8px, 1.6vw, calc(24px * var(--sp)));
   align-items: start;
   margin-top: clamp(-260px, -17vw, -64px);
   padding-right: clamp(0px, 2vw, 32px);
@@ -109,14 +109,14 @@
 
 /* ---- Games, client sites, robotics --------------------------------------- */
 .pj-craft {
-  padding-top: clamp(104px, 13vw, 200px);
+  padding-top: clamp(104px, 13vw, calc(200px * var(--sp)));
 }
 .pj-band {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(28px, 6vw, 104px);
+  gap: clamp(28px, 6vw, calc(104px * var(--sp)));
   align-items: center;
-  padding-block: clamp(32px, 4.5vw, 72px);
+  padding-block: clamp(32px, 4.5vw, calc(72px * var(--sp)));
   border-top: 1px solid var(--line);
 }
 .pj-band:last-child {
@@ -138,7 +138,7 @@
 }
 .pj-band-where {
   font-size: clamp(17px, 0.9vw, calc(23px * var(--big)));
-  margin: 12px 0 18px;
+  margin: calc(12px * var(--sp)) 0 calc(18px * var(--sp));
   font-weight: 600;
   color: var(--accent);
 }
@@ -147,7 +147,7 @@
   font-size: clamp(16px, 1.25vw, clamp(18px, 1vw, calc(26px * var(--big))));
 }
 .pj-tags {
-  margin-top: 16px;
+  margin-top: calc(16px * var(--sp));
   font-size: clamp(14px, 0.75vw, calc(19px * var(--big)));
   line-height: 1.6;
   color: var(--muted);
@@ -169,26 +169,26 @@
 
 /* ---- Filterable grid ------------------------------------------------------ */
 .pj-builds {
-  padding-top: clamp(104px, 13vw, 200px);
+  padding-top: clamp(104px, 13vw, calc(200px * var(--sp)));
 }
 .pj-builds-head {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 24px 40px;
-  margin-bottom: clamp(32px, 4vw, 56px);
+  gap: calc(24px * var(--sp)) calc(40px * var(--sp));
+  margin-bottom: clamp(32px, 4vw, calc(56px * var(--sp)));
 }
 .pj-filters {
   display: flex;
   flex-wrap: wrap;
-  column-gap: clamp(20px, 2.6vw, 36px);
+  column-gap: clamp(20px, 2.6vw, calc(36px * var(--sp)));
 }
 .pj-filter {
   position: relative;
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
+  gap: calc(8px * var(--sp));
   min-height: 44px;
   padding: 10px 0;
   border: 0;
@@ -234,12 +234,12 @@
 .pj-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(56px, 6vw, 96px) clamp(24px, 3.6vw, 56px);
+  gap: clamp(56px, 6vw, calc(96px * var(--sp))) clamp(24px, 3.6vw, calc(56px * var(--sp)));
 }
 @media (min-width: 1500px) {
   .pj-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 40px;
+    column-gap: calc(40px * var(--sp));
   }
 }
 .pj-grid > li {
@@ -266,7 +266,7 @@
   .alone-3 .pj-item {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    column-gap: 40px;
+    column-gap: calc(40px * var(--sp));
     align-items: center;
   }
 }
@@ -289,27 +289,27 @@
   align-items: flex-start;
 }
 .pj-item-title {
-  margin-top: 22px;
+  margin-top: calc(22px * var(--sp));
   font-size: clamp(23px, 2vw, clamp(30px, 1.55vw, calc(40px * var(--big))));
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 .pj-item-desc {
   max-width: 36em;
-  margin-top: 10px;
+  margin-top: calc(10px * var(--sp));
   font-size: clamp(16px, 0.86vw, calc(22px * var(--big)));
   color: var(--muted);
   text-wrap: pretty;
 }
 .pj-item-copy .pj-tags {
-  margin-top: 12px;
-  margin-bottom: 10px;
+  margin-top: calc(12px * var(--sp));
+  margin-bottom: calc(10px * var(--sp));
 }
 .pj-links {
   font-size: clamp(17px, 0.9vw, calc(23px * var(--big)));
   display: flex;
   flex-wrap: wrap;
-  column-gap: 26px;
+  column-gap: calc(26px * var(--sp));
   margin-top: auto;
 }
 
@@ -387,17 +387,17 @@
 
 /* ---- Highlights ----------------------------------------------------------- */
 .pj-highlights {
-  padding-top: clamp(112px, 14vw, 208px);
+  padding-top: clamp(112px, 14vw, calc(208px * var(--sp)));
 }
 .pj-highlights h2 {
-  margin-bottom: clamp(24px, 3.5vw, 48px);
+  margin-bottom: clamp(24px, 3.5vw, calc(48px * var(--sp)));
 }
 .pj-highlights li {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 8px 32px;
+  gap: calc(8px * var(--sp)) calc(32px * var(--sp));
   align-items: baseline;
-  padding-block: clamp(22px, 2.8vw, 40px);
+  padding-block: clamp(22px, 2.8vw, calc(40px * var(--sp)));
   border-top: 1px solid var(--line);
 }
 .pj-highlights li:last-child {
@@ -410,19 +410,19 @@
 
 /* ---- Closing --------------------------------------------------------------- */
 .pj-close {
-  padding-top: clamp(112px, 14vw, 208px);
+  padding-top: clamp(112px, 14vw, calc(208px * var(--sp)));
   text-align: center;
 }
 .pj-close .lede {
-  margin-top: 18px;
+  margin-top: calc(18px * var(--sp));
 }
 .pj-close-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin-top: 30px;
-  margin-bottom: clamp(32px, 5vw, 64px);
+  gap: calc(12px * var(--sp));
+  margin-top: calc(30px * var(--sp));
+  margin-bottom: clamp(32px, 5vw, calc(64px * var(--sp)));
 }
 
 /* ---- Narrower screens ----------------------------------------------------- */

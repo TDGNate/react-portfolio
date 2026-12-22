@@ -91,6 +91,10 @@
 .nav-burger {
   display: none;
 }
+.theme-switch svg {
+  width: calc(20px * var(--big));
+  height: calc(20px * var(--big));
+}
 
 .ts-disc,
 .ts-shade,
