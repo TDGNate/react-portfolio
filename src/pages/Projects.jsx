@@ -17,7 +17,7 @@ import "../styles/projects-page.css";
 
 const ART_LABELS = {
   "game-dev": "A game block on a level floor with a move gizmo",
-  "web-coding": "A web page element with selection handles on a pixel grid",
+  "web-coding": "A web page sketch with one element selected and measured",
   robotics: "Two meshing gears with centre lines",
 };
 
@@ -42,7 +42,12 @@ const FRAMING = {
     background: "linear-gradient(#1d2512 9%, #394b25 9%)",
   },
   "Weather App": { fit: "contain", position: "50% 0", background: "#212121" },
-  "My Todos": { fit: "contain", position: "50% 50%" },
+  "My Todos": {
+    fit: "contain",
+    position: "50% 50%",
+    background:
+      "linear-gradient(#1f7adb, #0636c1) 0 0 / 50% 100% no-repeat, linear-gradient(#43e2fe, #2c9de6) 100% 0 / 50% 100% no-repeat",
+  },
 };
 
 /** The lead feature: the world at full width, the phones standing over it. */
@@ -122,8 +127,8 @@ function Craft() {
           <Reveal media className="pj-art">
             <PartCanvas
               stage={item.stage}
-              labels={false}
-              scale={item.stage === 0 ? 1.18 : 1}
+              page={item.stage === 0}
+              scale={item.stage === 0 ? 0.9 : 1}
               label={ART_LABELS[item.id]}
             />
           </Reveal>
@@ -152,7 +157,7 @@ function ProjectItem({ project }) {
       <Reveal className="pj-item-copy">
         <h3 className="display pj-item-title">{project.title}</h3>
         <p className="pj-item-desc">{project.desc}</p>
-        <p className="pj-tags">{project.tags.join(" · ")}</p>
+        <p className="pj-tags">{project.tags.join(", ")}</p>
         <div className="pj-links">
           {project.live && (
             <TextLink href={project.live} icon="out">
@@ -176,7 +181,13 @@ function Builds() {
   const list = useRef(null);
   const before = useRef(null);
   const active = FILTERS.find((f) => f.id === filter);
-  const count = codingProjects.filter((p) => active.match(p.tags)).length;
+  const shown = codingProjects.filter((p) => active.match(p.tags));
+  const count = shown.length;
+  // A project left alone on the last row lies on its side to fill it.
+  const last = shown[count - 1];
+  const alone = [count % 2 === 1 && "alone-2", count % 3 === 1 && "alone-3"]
+    .filter(Boolean)
+    .join(" ");
 
   const choose = (id) => {
     if (id === filter) return;
@@ -253,7 +264,11 @@ function Builds() {
       {/* Once filtered, scroll reveals are off so nothing can stay hidden. */}
       <ul className={`pj-grid${touched ? " is-filtered" : ""}`} ref={list}>
         {codingProjects.map((project) => (
-          <li key={project.title} hidden={!active.match(project.tags)}>
+          <li
+            key={project.title}
+            hidden={!active.match(project.tags)}
+            className={project === last ? alone : undefined}
+          >
             <ProjectItem project={project} />
           </li>
         ))}
