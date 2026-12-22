@@ -56,8 +56,9 @@ In this order, from `main`:
 ## Easy to get wrong
 
 - Read `docs/redesign-blueprint.md` before changing how anything looks or moves.
-- All site text and project data lives in `src/data/portfolio.js`. The home page
-  shows three projects by Nate's choice; the rest are on `/projects`.
+- Facts, project data and most text live in `src/data/portfolio.js`; some headings
+  and button labels are in the components. The home page shows three projects by
+  Nate's choice; the rest are on `/projects`.
 - A new page needs its route in `src/App.js`, its own copy in the `postbuild`
   script in `package.json`, and a line in `public/sitemap.xml`. Without the copy,
   GitHub Pages answers its address with a 404 before redirecting.
