@@ -17,20 +17,21 @@
   mask-image: linear-gradient(#000 60%, transparent);
 }
 .hero-glow i {
+  --size: max(1100px, 62vw); /* keeps meeting in the middle on wide screens */
   position: absolute;
-  width: 1100px;
-  height: 1100px;
+  width: var(--size);
+  height: var(--size);
   border-radius: 50%;
 }
 .hero-glow i:nth-child(1) {
-  top: -520px;
-  left: -380px;
+  top: calc(var(--size) * -0.473);
+  left: calc(var(--size) * -0.345);
   background: radial-gradient(closest-side, var(--glow-1), transparent);
   transform: translate(calc(var(--mx) * -26px), calc(var(--my) * -26px));
 }
 .hero-glow i:nth-child(2) {
-  top: -120px;
-  right: -260px;
+  top: calc(var(--size) * -0.109);
+  right: calc(var(--size) * -0.236);
   background: radial-gradient(closest-side, var(--glow-2), transparent);
   transform: translate(calc(var(--mx) * 30px), calc(var(--my) * 30px));
 }
