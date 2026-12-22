@@ -191,7 +191,7 @@
   }
   .hero-title {
     margin-bottom: 16px;
-    font-size: clamp(38px, min(6.2vw, 8svh), 84px);
+    font-size: clamp(38px, min(6.2vw, 9.2svh), 84px);
   }
   .hero-role {
     margin-bottom: 8px;
@@ -218,7 +218,7 @@
   .hero-grid {
     gap: 40px;
     min-height: 0;
-    padding-block: 26px 48px;
+    padding-block: 12px 48px;
   }
   .hero-title {
     margin-bottom: 14px;
