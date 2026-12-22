@@ -322,8 +322,8 @@ export default function Projects() {
             </Button>
           </div>
         </Reveal>
-        <SiteFooterMark />
       </section>
+      <SiteFooterMark />
     </div>
   );
 }
