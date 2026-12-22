@@ -174,7 +174,7 @@
 
 /* ---- Contact: still ----------------------------------------------------- */
 .contact {
-  padding-bottom: clamp(72px, 9vw, 128px);
+  padding-bottom: clamp(72px, 9vw, calc(128px * var(--sp)));
 }
 .contact-title {
   max-width: 11em;

@@ -1,5 +1,5 @@
 .about {
-  padding-bottom: clamp(40px, 6vw, 80px);
+  padding-bottom: clamp(40px, 6vw, calc(80px * var(--sp)));
 }
 .about-intro {
   display: grid;
