@@ -252,11 +252,13 @@ button.skill {
 }
 .skill-used a {
   display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  column-gap: 0.3em;
+  align-items: center;
   min-height: 44px;
   font-weight: 600;
+}
+.skill-used svg {
+  display: inline-block;
+  vertical-align: -0.15em;
 }
 @media (hover: hover) and (pointer: fine) {
   .skill-used a:hover {

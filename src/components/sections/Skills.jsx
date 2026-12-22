@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Icon } from "../ui";
 import {
   skillGroups,
   codingProjects,
@@ -113,8 +114,10 @@ export default function Skills() {
         <p className="skill-used" id="skill-used" aria-live="polite">
           {active ? (
             <Link to="/projects">
-              <span className="muted">Used in </span>
-              {summary(USED.get(active))}
+              <span>
+                <span className="muted">Used in </span>
+                {summary(USED.get(active))} <Icon name="right" />
+              </span>
             </Link>
           ) : (
             <span className="muted">Pick one to see where I used it.</span>
