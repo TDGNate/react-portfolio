@@ -166,8 +166,8 @@
 /* Phones on their side: keep the cross and the whole verse in one view. */
 @media (max-height: 520px) {
   .faith {
-    --top: 156px;
-    --cross: 100px;
+    --top: 166px;
+    --cross: 110px;
     padding-bottom: 96px;
   }
 }
@@ -197,7 +197,7 @@
   max-width: 100%;
   overflow-wrap: anywhere;
   font-size: clamp(20px, 6.6vw, 80px);
-  font-size: min(clamp(108px, 5.6vw, 176px), calc((100cqi - 90px) / 9.4));
+  font-size: min(clamp(108px, 5.6vw, 176px), calc((100cqi - clamp(44px, 5vw, 60px) - clamp(10px, 2vw, 30px)) / 9.4));
   line-height: 1.25;
   padding-block: max(0px, (44px - 1.25em) / 2);
   background: linear-gradient(var(--line-strong), var(--line-strong)) 0 100% /
@@ -208,8 +208,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: clamp(44px, 5vw, 60px);
-  height: clamp(44px, 5vw, 60px);
+  width: clamp(44px, 5vw, max(60px, 3.4vw));
+  height: clamp(44px, 5vw, max(60px, 3.4vw));
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -218,6 +218,10 @@
   cursor: pointer;
   transition: transform 160ms var(--ease-out), background-color 200ms ease,
     color 200ms ease;
+}
+.contact-copy svg {
+  width: clamp(20px, 1.2vw, 32px);
+  height: clamp(20px, 1.2vw, 32px);
 }
 .contact-copy:active {
   transform: scale(0.95);
@@ -243,6 +247,15 @@
     display: grid;
     grid-template-columns: repeat(2, max-content);
     column-gap: 56px;
+  }
+}
+
+@media (max-height: 520px) {
+  .contact {
+    padding-top: 40px;
+  }
+  .contact-email {
+    margin-top: 28px;
   }
 }
 
