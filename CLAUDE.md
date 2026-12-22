@@ -23,8 +23,9 @@ once at the end.
 
 - **Pushing to GitHub or publishing the site.** Both go public. Saved notes that
   say to publish after every change are older than this rule.
-- **Deleting a branch, or rewriting history that is already pushed.** Never delete
-  `gh-pages`: it is the live site.
+- **Deleting a branch, or rewriting history that is already pushed.** Even when he
+  asks for a cleanup, show him any commits that exist nowhere else before they go.
+  Never delete `gh-pages`: it is the live site.
 - **New facts about Nate.** Every claim, number and result on the site comes from
   his resume, the project repositories or the project sites. If none of them backs
   it, leave it out and ask him for the source.
