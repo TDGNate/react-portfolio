@@ -2,7 +2,7 @@
   position: sticky;
   z-index: 60;
   top: 14px;
-  width: min(1080px, 100% - 28px);
+  width: min(max(1080px, 52vw), 100% - 28px);
   margin: 14px auto 0;
 }
 .nav-bar,
@@ -117,6 +117,19 @@
   .theme-switch:hover,
   .nav-burger:hover {
     background: var(--line);
+  }
+}
+
+@media (max-width: 350px) {
+  .nav-bar {
+    gap: 6px;
+    padding-left: 16px;
+  }
+  .nav-tools {
+    gap: 0;
+  }
+  .nav-tools .btn {
+    padding: 0 13px;
   }
 }
 

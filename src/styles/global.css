@@ -7,7 +7,9 @@
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --gutter: clamp(20px, 4.4vw, 56px);
-  --wrap: 1240px;
+  /* Holds at 1240px on laptops, then keeps growing so 1080p, 1440p and 4K
+     screens are filled rather than framed by empty margins. */
+  --wrap: clamp(1240px, 70vw, 1840px);
   --nav-h: 58px;
   --r-media: 18px;
   --r-small: 12px;
@@ -71,7 +73,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: 17px;
+  font-size: clamp(17px, 0.86vw, 22px);
   line-height: 1.65;
   color: var(--text);
   background: var(--bg);
@@ -145,7 +147,7 @@ main:focus {
 }
 .section {
   position: relative;
-  padding-block: clamp(88px, 12vw, 168px);
+  padding-block: clamp(80px, 12vw, clamp(168px, 9vw, 230px));
 }
 [id] {
   scroll-margin-top: 96px;
@@ -158,18 +160,18 @@ main:focus {
   text-wrap: balance;
 }
 .h1 {
-  font-size: clamp(40px, 6.2vw, 84px);
+  font-size: clamp(36px, 6.2vw, clamp(84px, 4.5vw, 128px));
 }
 .h2 {
-  font-size: clamp(34px, 5vw, 66px);
+  font-size: clamp(32px, 5vw, clamp(66px, 3.5vw, 100px));
 }
 .h3 {
-  font-size: clamp(24px, 2.6vw, 34px);
+  font-size: clamp(24px, 2.6vw, clamp(34px, 1.8vw, 48px));
   letter-spacing: -0.025em;
   line-height: 1.12;
 }
 .lede {
-  font-size: clamp(17px, 1.5vw, 20px);
+  font-size: clamp(17px, 1.5vw, clamp(20px, 1.05vw, 27px));
   line-height: 1.6;
   color: var(--muted);
   text-wrap: pretty;
@@ -244,6 +246,14 @@ main:focus {
   }
   .text-link:hover {
     color: var(--accent);
+  }
+}
+
+@media (min-width: 2200px) {
+  .btn:not(.btn-small) {
+    min-height: 60px;
+    padding: 0 32px;
+    font-size: 19px;
   }
 }
 

@@ -129,7 +129,7 @@ export function drawPart(ctx, w, h, stage, c, opts = {}) {
     if (!labels) return;
     ctx.globalAlpha = alpha;
     ctx.fillStyle = c.muted;
-    ctx.font = `500 ${clamp(unit * 0.095, 11.5, 15)}px ${c.font}`;
+    ctx.font = `500 ${clamp(unit * 0.08, 11.5, 20)}px ${c.font}`;
     ctx.textAlign = align;
     ctx.textBaseline = "middle";
     ctx.fillText(str, x, y);

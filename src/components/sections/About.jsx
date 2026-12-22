@@ -5,6 +5,9 @@ import { useScrollProgress, clamp } from "../../hooks/motion";
 import { about, journey } from "../../data/portfolio";
 import "../../styles/about.css";
 
+// Matches the stacked layout in about.css.
+const STACKED = "(max-width: 860px) and (min-height: 501px)";
+
 // Each stage holds while its text is being read, then moves through the gap.
 const hold = (p) => {
   const i = Math.floor(p);
@@ -34,7 +37,7 @@ export default function About() {
     // 0 when the first step is at the reading line, 1 at the second, and so on.
     // On narrow screens the text sits below the drawing, so the line is lower.
     measure: (rect, vh) => {
-      const line = vh * (window.innerWidth > 860 ? 0.54 : 0.74);
+      const line = vh * (window.matchMedia(STACKED).matches ? 0.74 : 0.54);
       return clamp(((line - rect.top) / rect.height) * journey.length - 0.5, -0.5, 4);
     },
     smoothing: 0.14,

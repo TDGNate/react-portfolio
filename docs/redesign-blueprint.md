@@ -83,3 +83,9 @@ have no screenshot. No stock decoration anywhere else.
 
 Rules: touch only your files, commit small and often, check your work in dark,
 light, 390px and 1440px before calling it done.
+
+## Screen sizes
+
+Checked at 320, 360, 390, 768, 1024, 1280, 1440, 1920 and 2560 wide, plus a phone
+on its side (844 by 390). `--wrap` and the type scale hold on laptops and keep
+growing on large monitors. Short landscape screens keep the two-column layouts.
