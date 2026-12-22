@@ -22,7 +22,7 @@ import passVideo from "./pass-gen.mp4";
 
 export const popUmai = { poster: popPoster, video: popVideo, width: 800, height: 496 };
 export const platello = { poster: platelloPoster, video: platelloVideo, width: 800, height: 490 };
-export const techBlog = { poster: techBlogPoster, video: techBlogVideo, width: 600, height: 346 };
+export const techBlog = { poster: techBlogPoster, video: techBlogVideo, width: 600, height: 347 };
 export const quiz = { poster: quizPoster, video: quizVideo, width: 600, height: 448 };
 export const passwordGenerator = { poster: passPoster, video: passVideo, width: 600, height: 494 };
 export const ecommerce = { poster: ecommercePoster, width: 516, height: 359 };
