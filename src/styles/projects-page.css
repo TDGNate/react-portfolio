@@ -274,7 +274,6 @@
 .motion .pj-grid.is-filtered .reveal-media {
   opacity: 1;
   transform: none;
-  clip-path: none;
   transition: none;
 }
 .pj-item,

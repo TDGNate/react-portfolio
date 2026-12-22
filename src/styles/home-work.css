@@ -13,11 +13,6 @@
   max-width: 11em;
 }
 
-/* Let shadows show once media has uncovered. */
-.motion .work .reveal-media.is-in {
-  clip-path: inset(-90px round var(--r-media));
-}
-
 .mk-window {
   border-radius: var(--r-media);
   overflow: hidden;

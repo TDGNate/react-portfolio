@@ -270,15 +270,16 @@ main:focus {
   transition: opacity 600ms ease, transform 700ms var(--ease-out);
   transition-delay: calc(var(--i, 0) * 60ms);
 }
-/* Media uncovers from the bottom edge instead of fading. */
+/* Media rises and settles to size. Transform and opacity only: clip-path here
+   repaints every frame and drops frames on a first visit. */
 .motion .reveal-media {
-  clip-path: inset(14% 0 0 0 round var(--r-media));
   opacity: 0;
+  transform: translateY(40px) scale(0.955);
 }
 .motion .reveal-media.is-in {
-  clip-path: inset(0 0 0 0 round var(--r-media));
   opacity: 1;
-  transition: clip-path 700ms var(--ease-out), opacity 350ms ease;
+  transform: none;
+  transition: opacity 450ms ease, transform 850ms var(--ease-out);
   transition-delay: calc(var(--i, 0) * 60ms);
 }
 
