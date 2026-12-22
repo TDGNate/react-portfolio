@@ -258,9 +258,9 @@ main:focus {
 
 @media (min-width: 2200px) {
   .btn:not(.btn-small) {
-    min-height: 60px;
-    padding: 0 32px;
-    font-size: 19px;
+    min-height: calc(60px * var(--big));
+    padding: 0 calc(32px * var(--big));
+    font-size: calc(19px * var(--big));
   }
 }
 
