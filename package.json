@@ -24,6 +24,7 @@
     "deploy": "gh-pages -d build",
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "postbuild": "node -e \"require('fs').copyFileSync('build/index.html', 'build/projects.html')\"",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
