@@ -496,6 +496,18 @@
   }
 }
 
+/* Folded phones: each filter stays on one line. */
+@media (max-width: 319px) {
+  .pj-filters {
+    column-gap: 14px;
+  }
+  .pj-filter {
+    gap: 4px;
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+}
+
 /* ---- Short windows: laptops and phones on their side ---------------------- */
 @media (min-width: 861px) and (max-height: 760px) {
   .pj-head {
