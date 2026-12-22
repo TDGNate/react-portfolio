@@ -27,8 +27,10 @@ export default function ProjectMedia({
     () => Boolean(video) && !prefersReducedMotion() && !savesData()
   );
   const [near, setNear] = useState(false);
-  const [onScreen, setOnScreen] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false); // any part of the frame
+  const [mostly, setMostly] = useState(false); // enough of it to autoplay
+  const [choice, setChoice] = useState(null); // the visitor's "play" or "pause"
+  const [playing, setPlaying] = useState(false); // what the video really does
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
@@ -42,32 +44,39 @@ export default function ProjectMedia({
       },
       { rootMargin: "300px 0px" }
     );
-    const visible = new IntersectionObserver(
-      ([entry]) => setOnScreen(entry.intersectionRatio >= 0.55),
+    const inView = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+        setMostly(entry.intersectionRatio >= 0.55);
+        // Asking to play lasts until the frame is gone; a pause is kept.
+        if (!entry.isIntersecting) setChoice((c) => (c === "play" ? null : c));
+      },
       { threshold: [0, 0.55] }
     );
     nearby.observe(el);
-    visible.observe(el);
+    inView.observe(el);
     return () => {
       nearby.disconnect();
-      visible.disconnect();
+      inView.disconnect();
     };
   }, [moving]);
 
   useEffect(() => {
     const el = player.current;
     if (!el || !near) return undefined;
-    if (!onScreen || paused) {
+    const wanted = choice === "play" ? visible : mostly && choice !== "pause";
+    if (!wanted) {
       el.pause();
       return undefined;
     }
+    if (!el.paused) return undefined;
     // Starting a decoder mid-scroll drops frames, so wait for a still page.
     let timer;
     const start = () => {
       window.removeEventListener("scroll", wait);
       // Autoplay can be refused (low power mode): offer the play button then.
       el.play()?.catch((error) => {
-        if (error.name === "NotAllowedError") setPaused(true);
+        if (error.name === "NotAllowedError") setChoice("pause");
       });
     };
     const wait = () => {
@@ -80,7 +89,15 @@ export default function ProjectMedia({
       clearTimeout(timer);
       window.removeEventListener("scroll", wait);
     };
-  }, [near, onScreen, paused]);
+  }, [near, visible, mostly, choice]);
+
+  const toggle = () => {
+    const el = player.current;
+    // Called inside the tap so a refused autoplay can still start.
+    if (el.paused) el.play()?.catch(() => {});
+    else el.pause();
+    setChoice(el.paused ? "pause" : "play");
+  };
 
   const look = { objectFit: fit, objectPosition: position };
 
@@ -114,22 +131,20 @@ export default function ProjectMedia({
             tabIndex={-1}
             style={look}
             onPlaying={() => setStarted(true)}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
           />
           <button
             type="button"
-            className={`pj-toggle${paused ? " is-paused" : ""}`}
-            aria-label={`${paused ? "Play" : "Pause"} the ${title} recording`}
-            onClick={() => {
-              // Called inside the tap so a refused autoplay can still start.
-              if (paused) player.current.play()?.catch(() => {});
-              setPaused(!paused);
-            }}
+            className={`pj-toggle${choice === "pause" ? " is-paused" : ""}`}
+            aria-label={`${playing ? "Pause" : "Play"} the ${title} recording`}
+            onClick={toggle}
           >
             <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-              {paused ? (
-                <path d="M4 2.5v11l9.5-5.5z" />
-              ) : (
+              {playing ? (
                 <path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z" />
+              ) : (
+                <path d="M4 2.5v11l9.5-5.5z" />
               )}
             </svg>
           </button>
