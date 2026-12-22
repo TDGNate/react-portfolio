@@ -32,6 +32,12 @@ const summary = (names) => {
   return head.length ? `${head.join(", ")} and ${last}` : last;
 };
 
+// The skill the keyboard is on, so a passing mouse does not wipe its preview.
+const focusedSkill = () => {
+  const el = document.activeElement;
+  return el?.matches("button.skill:focus-visible") ? el.dataset.skill : null;
+};
+
 export default function Skills() {
   // Hover and focus preview a skill; click or tap holds it.
   const [preview, setPreview] = useState(null);
@@ -78,6 +84,7 @@ export default function Skills() {
                           <button
                             type="button"
                             className="skill display"
+                            data-skill={skill}
                             aria-pressed={held === skill}
                             aria-describedby="skill-used"
                             onClick={() => toggle(skill)}
@@ -85,7 +92,7 @@ export default function Skills() {
                               e.pointerType === "mouse" && setPreview(skill)
                             }
                             onPointerLeave={(e) =>
-                              e.pointerType === "mouse" && setPreview(null)
+                              e.pointerType === "mouse" && setPreview(focusedSkill())
                             }
                             onFocus={() => setPreview(skill)}
                             onBlur={(e) => {
@@ -115,7 +122,7 @@ export default function Skills() {
 
           <p className="skill-used" id="skill-used" aria-live="polite">
             {active ? (
-              <Link to="/projects">
+              <Link to="/projects" onBlur={() => setPreview(null)}>
                 <span>
                   <span className="muted">Used in </span>
                   {summary(USED.get(active))} <Icon name="right" />

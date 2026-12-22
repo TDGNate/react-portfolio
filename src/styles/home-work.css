@@ -214,6 +214,8 @@
 }
 button.skill {
   cursor: pointer;
+  /* Keyboard focus scrolls clear of the sticky line below. */
+  scroll-margin-bottom: calc(120px * var(--big));
 }
 .skill sup {
   position: relative;
