@@ -23,7 +23,7 @@
   grid-row: 1;
   position: sticky;
   top: calc(var(--nav-h) + 28px);
-  height: min(82svh, 1100px);
+  height: min(82svh, 1100px * var(--big));
   align-self: start;
 }
 .part-canvas {
@@ -41,7 +41,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 14px;
-  min-height: min(82svh, 1100px);
+  min-height: min(82svh, 1100px * var(--big));
 }
 /* The chapter being read is lit; the others step back but stay readable. */
 .journey-steps li > * {
@@ -52,7 +52,7 @@
   color: color-mix(in srgb, var(--muted) 82%, var(--bg));
 }
 .journey-steps .h3 {
-  font-size: clamp(26px, 3.4vw, clamp(46px, 2.4vw, 66px));
+  font-size: clamp(26px, 3.4vw, clamp(46px, 2.4vw, calc(66px * var(--big))));
 }
 .journey-steps .lede {
   max-width: 26em;

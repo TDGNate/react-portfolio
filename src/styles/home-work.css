@@ -44,12 +44,12 @@
 }
 .mk-phone {
   width: 50%;
-  max-width: clamp(270px, 15.2vw, 390px);
+  max-width: clamp(270px, 15.2vw, calc(390px * var(--big)));
 }
 /* Today sits higher and behind; Lock In overlaps it from the front. */
 .mk-phone-back {
   width: 44%;
-  max-width: clamp(236px, 13.3vw, 340px);
+  max-width: clamp(236px, 13.3vw, calc(340px * var(--big)));
   margin-right: -5%;
 }
 .mk-phone-front {
@@ -77,7 +77,7 @@
   padding-top: clamp(32px, 4.4vw, 60px);
 }
 .mk-title {
-  font-size: clamp(42px, 7vw, clamp(96px, 5.2vw, 140px));
+  font-size: clamp(42px, 7vw, clamp(96px, 5.2vw, calc(140px * var(--big))));
   line-height: 0.98;
 }
 .mk-text .lede {
@@ -183,7 +183,7 @@
   border-top: 1px solid var(--line);
 }
 .skill-row h3 {
-  font-size: clamp(16px, 0.86vw, 21px);
+  font-size: clamp(16px, 0.86vw, calc(21px * var(--big)));
   font-weight: 500;
   color: var(--muted);
 }
@@ -204,7 +204,7 @@
   border: 0;
   background: none;
   font-family: inherit;
-  font-size: clamp(27px, 4.1vw, clamp(54px, 3vw, 80px));
+  font-size: clamp(27px, 4.1vw, clamp(54px, 3vw, calc(80px * var(--big))));
   font-weight: 640;
   font-stretch: 114%;
   letter-spacing: -0.035em;
@@ -240,7 +240,7 @@ button.skill {
   z-index: 2;
   display: flex;
   align-items: center;
-  height: 68px;
+  height: calc(68px * var(--big));
   border-top: 1px solid var(--line-strong);
   background: var(--bg);
   line-height: 1.4;

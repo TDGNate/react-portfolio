@@ -3,14 +3,15 @@
    preloaded from a stable URL. Rules of use: docs/redesign-blueprint.md */
 
 :root {
+  --big: 1; /* raises every size cap on 4K-class screens, see below */
   --font: "Natemci Sans", "Natemci Fallback", system-ui, sans-serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --gutter: clamp(20px, 4.4vw, 56px);
   /* Holds at 1240px on laptops, then keeps growing so 1080p, 1440p and 4K
      screens are filled rather than framed by empty margins. */
-  --wrap: clamp(1240px, 70vw, 1840px);
-  --nav-h: 58px;
+  --wrap: clamp(1240px, 70vw, calc(1840px * var(--big)));
+  --nav-h: calc(58px * var(--big));
   --r-media: 18px;
   --r-small: 12px;
 
@@ -70,10 +71,15 @@ html {
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
 }
+@media (min-width: 3000px) and (min-height: 1700px) {
+  :root {
+    --big: 1.38;
+  }
+}
 body {
   margin: 0;
   font-family: var(--font);
-  font-size: clamp(17px, 0.86vw, 22px);
+  font-size: clamp(17px, 0.86vw, calc(22px * var(--big)));
   line-height: 1.65;
   color: var(--text);
   background: var(--bg);
@@ -148,7 +154,7 @@ main:focus {
 }
 .section {
   position: relative;
-  padding-block: clamp(80px, 12vw, clamp(168px, 9vw, 230px));
+  padding-block: clamp(80px, 12vw, clamp(168px, 9vw, calc(230px * var(--big))));
 }
 [id] {
   scroll-margin-top: 96px;
@@ -161,18 +167,18 @@ main:focus {
   text-wrap: balance;
 }
 .h1 {
-  font-size: clamp(36px, 6.2vw, clamp(84px, 4.5vw, 128px));
+  font-size: clamp(36px, 6.2vw, clamp(84px, 4.5vw, calc(128px * var(--big))));
 }
 .h2 {
-  font-size: clamp(32px, 5vw, clamp(66px, 3.5vw, 100px));
+  font-size: clamp(32px, 5vw, clamp(66px, 3.5vw, calc(100px * var(--big))));
 }
 .h3 {
-  font-size: clamp(24px, 2.6vw, clamp(34px, 1.8vw, 48px));
+  font-size: clamp(24px, 2.6vw, clamp(34px, 1.8vw, calc(48px * var(--big))));
   letter-spacing: -0.025em;
   line-height: 1.12;
 }
 .lede {
-  font-size: clamp(17px, 1.5vw, clamp(20px, 1.05vw, 27px));
+  font-size: clamp(17px, 1.5vw, clamp(20px, 1.05vw, calc(27px * var(--big))));
   line-height: 1.6;
   color: var(--muted);
   text-wrap: pretty;
@@ -192,7 +198,7 @@ main:focus {
   border: 0;
   border-radius: 999px;
   font-weight: 600;
-  font-size: 16px;
+  font-size: calc(16px * var(--big));
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
@@ -213,7 +219,7 @@ main:focus {
 .btn-small {
   min-height: 40px;
   padding: 0 17px;
-  font-size: 14.5px;
+  font-size: calc(14.5px * var(--big));
 }
 .btn svg,
 .text-link svg {

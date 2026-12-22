@@ -41,7 +41,7 @@
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
   gap: clamp(32px, 7vw, 112px);
   align-items: center;
-  min-height: min(1240px, calc(100svh - var(--nav-h) - 14px));
+  min-height: min(1240px * var(--big), calc(100svh - var(--nav-h) - 14px));
   padding-block: 56px 72px;
 }
 .hero-title {
@@ -62,7 +62,7 @@
 }
 .hero-role {
   margin-bottom: 14px;
-  font-size: clamp(18px, 1.6vw, 21px);
+  font-size: clamp(18px, 1.6vw, calc(21px * var(--big)));
   font-weight: 600;
   line-height: 1.4;
   color: var(--accent);
@@ -80,7 +80,7 @@
 
 .hero-figure {
   position: relative;
-  width: min(100%, clamp(390px, 21vw, 560px));
+  width: min(100%, clamp(390px, 21vw, calc(560px * var(--big))));
   margin-inline: auto;
   perspective: 1100px;
 }

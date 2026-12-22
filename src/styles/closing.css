@@ -150,7 +150,7 @@
     font-size: clamp(60px, 3.2vw, 112px);
   }
   .faith-cite {
-    font-size: clamp(18px, 0.95vw, 28px);
+    font-size: clamp(18px, 0.95vw, calc(28px * var(--big)));
   }
   .faith-arms {
     --w: min(100%, 54vw);
@@ -220,8 +220,8 @@
     color 200ms ease;
 }
 .contact-copy svg {
-  width: clamp(20px, 1.2vw, 32px);
-  height: clamp(20px, 1.2vw, 32px);
+  width: clamp(20px, 1.2vw, calc(32px * var(--big)));
+  height: clamp(20px, 1.2vw, calc(32px * var(--big)));
 }
 .contact-copy:active {
   transform: scale(0.95);

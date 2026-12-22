@@ -14,7 +14,7 @@
   padding-bottom: clamp(36px, 4.6vw, 72px);
 }
 .pj-h1 {
-  font-size: clamp(40px, 6.5vw, clamp(96px, 5.2vw, 150px));
+  font-size: clamp(40px, 6.5vw, clamp(96px, 5.2vw, calc(150px * var(--big))));
   line-height: 0.98;
 }
 .pj-head .lede {
@@ -44,12 +44,12 @@
   padding-top: clamp(32px, 4vw, 64px);
 }
 .pj-flag-title {
-  font-size: clamp(40px, 6vw, clamp(88px, 4.7vw, 136px));
+  font-size: clamp(40px, 6vw, clamp(88px, 4.7vw, calc(136px * var(--big))));
 }
 .pj-flag-tagline {
   max-width: 22em;
   margin-top: 18px;
-  font-size: clamp(19px, 1.9vw, clamp(26px, 1.4vw, 36px));
+  font-size: clamp(19px, 1.9vw, clamp(26px, 1.4vw, calc(36px * var(--big))));
   font-weight: 600;
   line-height: 1.35;
   color: var(--accent);
@@ -67,7 +67,7 @@
   margin-top: 30px;
 }
 .pj-private {
-  font-size: clamp(15px, 0.8vw, 20px);
+  font-size: clamp(15px, 0.8vw, calc(20px * var(--big)));
 }
 
 .pj-phones {
@@ -133,29 +133,29 @@
   inset: 0;
 }
 .pj-band-title {
-  font-size: clamp(28px, 3.3vw, clamp(46px, 2.5vw, 66px));
+  font-size: clamp(28px, 3.3vw, clamp(46px, 2.5vw, calc(66px * var(--big))));
   line-height: 1.08;
 }
 .pj-band-where {
-  font-size: clamp(17px, 0.9vw, 23px);
+  font-size: clamp(17px, 0.9vw, calc(23px * var(--big)));
   margin: 12px 0 18px;
   font-weight: 600;
   color: var(--accent);
 }
 .pj-band-copy .lede {
   max-width: 30em;
-  font-size: clamp(16px, 1.25vw, clamp(18px, 1vw, 26px));
+  font-size: clamp(16px, 1.25vw, clamp(18px, 1vw, calc(26px * var(--big))));
 }
 .pj-tags {
   margin-top: 16px;
-  font-size: clamp(14px, 0.75vw, 19px);
+  font-size: clamp(14px, 0.75vw, calc(19px * var(--big)));
   line-height: 1.6;
   color: var(--muted);
   text-wrap: pretty;
 }
 /* The first band leads; the other two are quieter and mirror each other. */
 .pj-band:nth-of-type(1) .pj-band-title {
-  font-size: clamp(32px, 3.6vw, clamp(52px, 2.9vw, 76px));
+  font-size: clamp(32px, 3.6vw, clamp(52px, 2.9vw, calc(76px * var(--big))));
 }
 .pj-band:nth-of-type(2) {
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
@@ -194,7 +194,7 @@
   border: 0;
   background: none;
   font-weight: 600;
-  font-size: clamp(16px, 0.86vw, 22px);
+  font-size: clamp(16px, 0.86vw, calc(22px * var(--big)));
   color: var(--muted);
   cursor: pointer;
   transition: color 200ms ease, transform 160ms var(--ease-out);
@@ -290,14 +290,14 @@
 }
 .pj-item-title {
   margin-top: 22px;
-  font-size: clamp(23px, 2vw, clamp(30px, 1.55vw, 40px));
+  font-size: clamp(23px, 2vw, clamp(30px, 1.55vw, calc(40px * var(--big))));
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 .pj-item-desc {
   max-width: 36em;
   margin-top: 10px;
-  font-size: clamp(16px, 0.86vw, 22px);
+  font-size: clamp(16px, 0.86vw, calc(22px * var(--big)));
   color: var(--muted);
   text-wrap: pretty;
 }
@@ -306,7 +306,7 @@
   margin-bottom: 10px;
 }
 .pj-links {
-  font-size: clamp(17px, 0.9vw, 23px);
+  font-size: clamp(17px, 0.9vw, calc(23px * var(--big)));
   display: flex;
   flex-wrap: wrap;
   column-gap: 26px;
@@ -404,7 +404,7 @@
   border-bottom: 1px solid var(--line);
 }
 .pj-highlights h3 {
-  font-size: clamp(24px, 2.9vw, clamp(40px, 2.2vw, 60px));
+  font-size: clamp(24px, 2.9vw, clamp(40px, 2.2vw, calc(60px * var(--big))));
   line-height: 1.1;
 }
 
