@@ -51,7 +51,14 @@ export default function Skills() {
 
   useEffect(() => {
     if (!active) return undefined;
-    const onKey = (e) => e.key === "Escape" && clear();
+    const onKey = (e) => {
+      if (e.key !== "Escape") return;
+      // The link is about to go; hand focus back to its skill.
+      if (document.activeElement?.closest(".skill-used")) {
+        document.querySelector(`button.skill[data-skill="${active}"]`)?.focus();
+      }
+      clear();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [active]);
