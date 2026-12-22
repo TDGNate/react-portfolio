@@ -190,10 +190,17 @@
     padding-block: 24px 40px;
   }
   .hero-title {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
+    font-size: clamp(38px, min(6.2vw, 8svh), 84px);
+  }
+  .hero-role {
+    margin-bottom: 8px;
   }
   .hero-body {
-    margin-bottom: 24px;
+    margin-bottom: 22px;
+  }
+  .hero-figure {
+    width: min(84%, 50svh);
   }
 }
 
