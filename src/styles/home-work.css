@@ -1,0 +1,274 @@
+/* Home: selected projects and skills. */
+
+/* ---- Projects ----------------------------------------------------------- */
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.work-head h2 {
+  max-width: 11em;
+}
+
+/* Let shadows show once media has uncovered. */
+.motion .work .reveal-media.is-in {
+  clip-path: inset(-90px round var(--r-media));
+}
+
+.mk-window {
+  border-radius: var(--r-media);
+  overflow: hidden;
+  background: #17110d;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+.mk-window img {
+  width: 100%;
+  height: auto;
+}
+/* The phones are pulled up over the window; the text keeps its own column. */
+.mk-under {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+.mk-phones {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin-top: -58%;
+  padding-right: 3%;
+}
+.mk-phone {
+  width: 50%;
+  max-width: 270px;
+}
+/* Today sits higher and behind; Lock In overlaps it from the front. */
+.mk-phone-back {
+  width: 44%;
+  max-width: 236px;
+  margin-right: -5%;
+}
+.mk-phone-front {
+  position: relative;
+  margin-top: 14%;
+}
+.mk-bezel {
+  padding: 3.4%;
+  background: #0e0c11;
+  border-radius: 16% / 7.4%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), var(--shadow);
+}
+.mk-bezel img {
+  width: 100%;
+  height: auto;
+  border-radius: 13.5% / 6.2%;
+}
+.mk-text {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding-top: clamp(32px, 4.4vw, 60px);
+}
+.mk-title {
+  font-size: clamp(42px, 7vw, 96px);
+  line-height: 0.98;
+}
+.mk-text .lede {
+  max-width: 25em;
+}
+.mk-text .btn {
+  margin-top: 10px;
+}
+
+/* ---- The pair: media bottoms and text tops line up ---------------------- */
+.work-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: auto auto;
+  column-gap: clamp(24px, 4vw, 64px);
+  margin-top: clamp(96px, 11vw, 168px);
+}
+.work-pair article {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 22px;
+}
+.work-media {
+  align-self: end;
+  border-radius: var(--r-media);
+  overflow: hidden;
+}
+.work-game {
+  aspect-ratio: 4 / 3;
+  background: var(--bg-alt);
+}
+.work-game canvas {
+  width: 100%;
+  height: 100%;
+}
+.work-blog {
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.work-blog img {
+  width: 100%;
+  height: auto;
+}
+.work-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.work-text p {
+  max-width: 32em;
+  text-wrap: pretty;
+}
+
+@media (max-width: 759px) {
+  .mk-under {
+    display: block;
+  }
+  .mk-phones {
+    justify-content: center;
+    margin-top: -9%;
+    padding: 0;
+  }
+  .mk-phone {
+    width: 47%;
+  }
+  .mk-phone-back {
+    width: 42%;
+  }
+  .mk-phone-front {
+    margin-top: 10%;
+  }
+  .mk-text {
+    padding-top: 44px;
+  }
+  .work-pair {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+  }
+  .work-pair article {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .work-media {
+    align-self: stretch;
+  }
+}
+
+/* ---- Skills ------------------------------------------------------------- */
+.skills h2 {
+  max-width: 11em;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  column-gap: clamp(24px, 4vw, 64px);
+  align-items: baseline;
+  padding-block: clamp(28px, 4vw, 52px);
+  border-top: 1px solid var(--line);
+}
+.skill-row h3 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.skill-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(22px, 3.4vw, 48px);
+  row-gap: 6px;
+}
+.skill {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: clamp(27px, 4.1vw, 54px);
+  font-weight: 640;
+  font-stretch: 114%;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  text-align: left;
+  transition: opacity 200ms ease, color 200ms ease;
+}
+button.skill {
+  cursor: pointer;
+}
+.skill sup {
+  margin-left: 0.2em;
+  font-size: max(12px, 0.3em);
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: 0;
+  vertical-align: top;
+  position: relative;
+  top: 0.9em;
+  color: var(--accent);
+}
+.skill-groups[data-active] li:not([data-on]) .skill {
+  opacity: 0.3;
+}
+.skill-groups li[data-on] .skill {
+  color: var(--accent);
+}
+/* Stays at the foot of the screen while the list is in view. Its height is
+   fixed so nothing moves when the text changes. */
+.skill-used {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  height: 68px;
+  border-top: 1px solid var(--line-strong);
+  background: var(--bg);
+  line-height: 1.4;
+}
+.skill-used a {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  column-gap: 0.3em;
+  min-height: 44px;
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .skill-used a:hover {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 759px) {
+  .skill-row {
+    display: block;
+  }
+  .skill-row h3 {
+    margin-bottom: 12px;
+  }
+  .skill-used {
+    height: 92px;
+    font-size: 15px;
+  }
+}
