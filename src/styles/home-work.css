@@ -121,7 +121,7 @@
 }
 .work-blog {
   border: 1px solid var(--line);
-  background: #fff;
+  background: #141115; /* the shot's own edge colour, so none shows through */
 }
 .work-blog img {
   width: 100%;
